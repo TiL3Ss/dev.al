@@ -2,7 +2,7 @@
 import styles from './TransitP3P4.module.css';
 ---
 
-<div class={styles.transit}>
+<div class={styles.transit} aria-hidden="true">
 
   <!-- Capa base: ruido estático -->
   <div class={styles.static}></div>
@@ -28,8 +28,5 @@ import styles from './TransitP3P4.module.css';
 
   <!-- Línea de señal horizontal animada -->
   <div class={styles.hline}></div>
-
-  <!-- Texto de canal -->
-  <div class={styles.channelTag}>MIDNIGHT CHANNEL · CH·04</div>
 
 </div>

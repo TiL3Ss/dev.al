@@ -3,28 +3,13 @@ import styles from './Contacts.module.css';
 
 ---
 
-<section class={styles.contacts} id="Contacts">
+<section class={styles.contacts}>
 
   <!-- ══ FONDO — por ahora, solo un rojo que se vuelve más opaco hacia
        el centro (vértice), sin el dibujo de la torre/ciudad todavía ══ -->
   <div class={styles.bg} aria-hidden="true">
     <div class={styles.vignette}></div>
     <div class={styles.scanlines}></div>
-  </div>
-
-  <!-- ══ HEADER ══ -->
-  <div class={styles.header} aria-hidden="true">
-    <div class={styles.headerSlash}></div>
-    <div class={styles.headerSlashWhite}></div>
-    <div class={styles.headerRed}></div>
-    <div class={styles.titleCollage}>
-      {'CONTACT'.split('').map((l, i) => (
-        <span
-          class={styles.titleLetter}
-          style={`--angle: ${[-7,6,-9,4,-6,8,-5][i]}deg; --i: ${i}`}
-        >{l}</span>
-      ))}
-    </div>
   </div>
 
   <!-- ══ TELÉFONO — panel rojo con capas blanca/negra detrás (más grande, ══

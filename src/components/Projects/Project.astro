@@ -80,7 +80,7 @@ const techIcons: Record<string, string> = {
 const C = 90;
 ---
 
-<section class={styles.projects} id="Projects">
+<section class={styles.projects}>
 
   <!-- ══ FONDO ══ -->
   <div class={styles.bg} aria-hidden="true">
@@ -516,34 +516,6 @@ const C = 90;
     {Array.from({ length: 14 }).map((_, i) => (
       <div class={styles.bgParticle} style={`--pi: ${i}`}></div>
     ))}
-  </div>
-
-  <!-- ══ HEADER ══
-       Separado en dos: .headerFuse es el que sube con margin-top
-       negativo para fusionarse con el separador de arriba (como un
-       "footer" de esa transición); .header es el contenido en sí,
-       con su propio margin-bottom. Antes era un solo div con ambos
-       márgenes, así que tocar el padding de uno desplazaba todo el
-       componente — separados, cada uno se ajusta sin afectar al otro. -->
-  <div class={styles.headerFuse} aria-hidden="true">
-    <div class={styles.header}>
-      <div class={styles.headerSlash}></div>
-      <div class={styles.headerSlashWhite}></div>
-      <div class={styles.headerRed}></div>
-      <div class={styles.headerShapes}>
-        {[1,2,3,4,5].map(n => (
-          <div class={`${styles.hShape} ${styles[`hs${n}`]}`}></div>
-        ))}
-      </div>
-      <div class={styles.titleCollage}>
-        {'PROJECTS'.split('').map((l, i) => (
-          <span
-            class={styles.titleLetter}
-            style={`--angle: ${[-6,8,-10,5,-8,9,-5,7][i]}deg; --i: ${i}`}
-          >{l}</span>
-        ))}
-      </div>
-    </div>
   </div>
 
   <!-- ══ LISTA ══ -->

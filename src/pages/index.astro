@@ -19,12 +19,16 @@ import TransitP5aMemento from '../components/TransitP5aMemento/TransitP5aMemento
   <section id="Skills" style="margin: 0; padding: 0;">
   <Tecs />
   </section>
-  <TransitP4P5 />
-  <section id="Projects">
+  <section id="Projects" aria-label="Projects">
+    <TransitP4P5 />
     <Projects />
   </section>
-  <TransitP5aMemento />
-  <section id="Contacts" style="margin: 0; padding: 0;">
+  <section id="Contacts" aria-label="Contact">
+    <TransitP5aMemento />
     <Contacts />
   </section>
 </Layout>
+
+<style>
+  #Projects, #Contacts { scroll-margin-top: 48px; }
+</style>

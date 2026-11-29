@@ -8,7 +8,6 @@
   --b:  #111111;
   --w:  #ffffff;
   --y:  #f5c400;
-  --gap: clamp(40px, 6vw, 80px);
 
   position:   relative;
   z-index:    2;
@@ -150,130 +149,6 @@
 }
 
 /* ════════════════════════════════════════
-   HEADER — mismo lenguaje que separador
-════════════════════════════════════════ */
-/* Wrapper de fusión con el separador de arriba — antes este
-   margin-top negativo vivía en .header junto con el margin-bottom,
-   así que cualquier padding que se le agregara a uno desplazaba el
-   otro. Separado acá, se puede tocar el padding-top de este wrapper
-   sin que se mueva el contenido de .header. */
-.headerFuse {
-  margin-top: -70px; /* antes -5% (~5-7px, no alcanzaba a superar la banda roja de TransitP4P5) */
-}
-
-.header {
-  position:   relative;
-  z-index:    20;
-  height:     clamp(100px, 14vw, 150px);
-  overflow:   visible; /* permite que las letras se fusionen con el separador */
-  margin-bottom: var(--gap);
-}
-
-.headerSlash {
-  position:   absolute;
-  inset:      0;
-  background: var(--b);
-  clip-path:  polygon(0 0, 100% 0, 100% 52%, 0 78%);
-}
-.headerSlashWhite {
-  position:   absolute;
-  inset:      0;
-  z-index:    1;
-  background: var(--w);
-  clip-path:  polygon(0 0, 100% 0, 100% 60%, 0 88%);
-}
-.headerRed {
-  position:   absolute;
-  inset:      0;
-  z-index:    2;
-  background: var(--r);
-  clip-path:  polygon(0 0, 100% 0, 100% 68%, 0 98%);
-}
-
-.headerShapes {
-  position: absolute;
-  inset:    0;
-  z-index:  4;
-  pointer-events: none;
-}
-.hShape {
-  position:   absolute;
-  background: var(--b);
-  clip-path:  polygon(50% 0%,100% 50%,50% 100%,0% 50%);
-  opacity:    0.5;
-  animation:  shapeFloat 5s ease-in-out infinite;
-}
-.hs1 { width:14px; height:14px; top:10%; left: 4%; animation-delay:0s;    }
-.hs2 { width:10px; height:10px; top:40%; left:88%; animation-delay:-1.5s; background:var(--w); opacity:0.7; }
-.hs3 { width:18px; height:18px; top:12%; left:76%; animation-delay:-0.8s; }
-.hs4 { width: 8px; height: 8px; top:55%; left:44%; animation-delay:-2.2s; background:var(--w); opacity:0.5; }
-.hs5 { width:12px; height:12px; top:25%; left:60%; animation-delay:-3.0s; }
-@keyframes shapeFloat {
-  0%,100% { transform:translateY(0) rotate(0deg);    opacity:0.55; }
-  50%      { transform:translateY(-10px) rotate(180deg); opacity:0.9; }
-}
-
-/* ── Título PROJECTS — letras mejoradas con fondo rojo más visible ── */
-.titleCollage {
-  position:  absolute;
-  z-index:   21;
-  top:       calc(53% + 16px);
-  left:      50%;
-  transform: translateX(-50%);
-  display:   flex;
-  align-items: center;
-  gap:       2px;
-  white-space: nowrap;
-  /* Sombra de todo el bloque para destacar */
-  filter: drop-shadow(3px 4px 0px rgba(0,0,0,0.9));
-}
-.titleLetter {
-  display:     inline-block;
-  font-family: 'Arial Black','Arial',sans-serif;
-  font-size:   clamp(26px, 5vw, 56px);
-  font-weight: 900;
-  font-style:  italic;
-  line-height: 1;
-  transform:   rotate(var(--angle));
-  padding:     4px 10px 6px;
-  margin:      0 1px;
-  /* borde interior oscuro */
-  box-shadow:  inset 0 -3px 0 rgba(0,0,0,0.3);
-  letter-spacing: 1px;
-  /* borde blanco de sticker */
-  -webkit-text-stroke: 0px transparent;
-  position:    relative;
-}
-/* letras impares: negro sobre blanco */
-.titleLetter:nth-child(odd) {
-  background:  var(--b);
-  color:       var(--w);
-  border:      2px solid var(--w);
-}
-/* letras pares: blanco sobre negro */
-.titleLetter:nth-child(even) {
-  background:  var(--w);
-  color:       var(--b);
-  border:      2px solid var(--b);
-}
-/* letras rojas (posiciones 3 y 6 = índices 2 y 5) — más visibles */
-.titleLetter:nth-child(3),
-.titleLetter:nth-child(6) {
-  background:  var(--r);
-  color:       var(--w);
-  border:      3px solid var(--w);
-  /* sombra fuerte para destacar */
-  box-shadow:
-    inset 0 -4px 0 rgba(0,0,0,0.4),
-    0 0 0 2px var(--b),
-    3px 3px 0 var(--b);
-  font-size:   clamp(28px, 5.5vw, 60px);
-  transform:   rotate(var(--angle)) scale(1.08);
-  z-index:     1;
-  text-shadow: 1px 1px 0 var(--b), -1px -1px 0 rgba(0,0,0,0.5);
-}
-
-/* ════════════════════════════════════════
    LISTA DE CARDS
 ════════════════════════════════════════ */
 .list {
@@ -282,7 +157,7 @@
   display:        flex;
   flex-direction: column;
   gap:            clamp(48px, 7vw, 90px);
-  padding:        0 clamp(16px, 5vw, 72px);
+  padding:        clamp(16px, 3vw, 40px) clamp(16px, 5vw, 72px) 0;
   max-width:      1140px;
   margin:         0 auto;
 }
@@ -926,5 +801,4 @@
     margin: 0;
   }
 
-  .headerFuse { margin-top: -40px; }
 }

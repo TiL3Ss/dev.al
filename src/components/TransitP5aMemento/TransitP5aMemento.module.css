@@ -1,17 +1,13 @@
-/* ── Contenedor principal — base ROJA: así arriba (donde termina
-   Projects, que cierra con .bottomBand roja) y abajo (donde arranca
-   Contacts, con .headerRed) el color es continuo, sin corte. El
-   negro/blanco queda como una franja de contraste en el medio, sin
-   tocar ni el borde superior ni el inferior. ── */
+/* El rojo de Projects enlaza con el fondo oscuro de Contact. */
 .transit {
   position:    relative;
   z-index:     1;
   width:       100%;
-  height:      20vh; /* antes 32vh — quedaba mucho espacio vacío antes de Contacts */
-  margin-top:  -8px; /* tapa la línea de costura con el final de Projects (antes -3px, no alcanzaba) */
+  height:      clamp(108px, 18vh, 184px);
+  margin-top:  -1px;
   overflow:    hidden;
   isolation:   isolate;
-  background:  #dc0000;
+  background:  linear-gradient(180deg, #dc0000 78%, #0d0202 100%);
 }
 
 /* ── Franja negro/blanco en el medio — recorrido más largo e
@@ -76,15 +72,15 @@
 /* ── Bloque de texto collage ── */
 .callCard {
   position:       absolute;
-  top:            50%;
+  top:            54%;
   left:           50%;
-  transform:      translateX(-50%);
+  transform:      translate(-50%, -50%);
+  margin:         0;
   z-index:        10;
   display:        flex;
   align-items:    center;
-  flex-wrap:      wrap;
   justify-content: center;
-  gap:            4px;
+  gap:            clamp(2px, .65vw, 6px);
   max-width:      92%;
   pointer-events: none;
 }
@@ -98,19 +94,12 @@
   transform:   rotate(var(--angle));
   background:  #111111;
   color:       #ffffff;
-  padding:     2px 6px 4px;
-  margin:      0 1px;
+  padding:     2px clamp(3px, 1vw, 9px) 4px;
 }
 .letter:nth-child(odd)  { background: #111111; color: #ffffff; }
 .letter:nth-child(even) { background: #ffffff; color: #111111; }
 .letter:nth-child(4),
-.letter:nth-child(9),
-.letter:nth-child(15) {
+.letter:nth-child(9) {
   background: #dc0000;
   color:      #ffffff;
-}
-
-.space {
-  display: inline-block;
-  width:   clamp(6px, 1.2vw, 12px);
 }

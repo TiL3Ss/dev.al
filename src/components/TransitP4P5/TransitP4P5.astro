@@ -1,16 +1,11 @@
 ---
 import styles from './TransitP4P5.module.css';
 
-const letters = ['T','A','K','E',' ','Y','O','U','R',' ','T','I','M','E'];
-const angles  = [-8, 5, -12, 7, 0, -5, 9, -7, 11, 0, -9, 6, -11, 8];
+const letters = "PROJECTS".split('');
+const angles = [-8, 5, -12, 7, -5, 9, -7, 11];
 ---
 
 <div class={styles.transit}>
-
-
-
-  <!-- ── Velo de fusión superior con Tecs ── -->
-  <div class={styles.topFade}></div>
 
   <!-- Capas diagonales negras y blancas (clip-path) -->
   <div class={styles.slashBlack1}></div>
@@ -42,16 +37,13 @@ const angles  = [-8, 5, -12, 7, 0, -5, 9, -7, 11, 0, -9, 6, -11, 8];
   </div>
 
   <!-- Bloque de texto collage -->
-  <div class={styles.callCard}>
+  <h2 class={styles.callCard} aria-label="Projects">
     {letters.map((letter, i) => (
-      letter === ' '
-        ? <span class={styles.space}>&nbsp;</span>
-        : <span
-            class={styles.letter}
-            style={`--angle: ${angles[i]}deg; --i: ${i}`}
-          >{letter}</span>
+      <span class={styles.letter} style={`--angle: ${angles[i]}deg`} aria-hidden="true">
+        {letter}
+      </span>
     ))}
-  </div>
+  </h2>
 
   <!-- Banda roja P5 emergiendo desde abajo -->
   <div class={styles.redBand}></div>
