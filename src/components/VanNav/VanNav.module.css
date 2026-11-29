@@ -144,6 +144,26 @@
   z-index: 1;
 }
 
+.destinations a[data-era="p4"]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 72%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(103deg,
+    #f78019 0 17%, #ffcb36 17% 30%, #dd7a09 30% 42%,
+    #e9dc3e 42% 51%, #85bd38 51% 63%, #f9e651 63% 72%,
+    #fd8f17 72% 90%, #e25a38 90%);
+  mask-image: linear-gradient(90deg, transparent, #000 37%);
+  transition: opacity .16s;
+}
+
+.destinations a[data-era="p4"]:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  animation: crt-glitch 2.8s steps(1, end) infinite;
+}
+
 .destinations a::after {
   content: '';
   position: absolute;
@@ -157,7 +177,7 @@
 }
 
 .destinations a[data-era="p3"] { --hover-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2272%22%20viewBox%3D%220%200%2096%2072%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%238cdbff%22%20stroke-width%3D%221.5%22%3E%3Cpath%20d%3D%22M2%2026q11-8%2022%200t22%200%2022%200%2022%200%22%20opacity%3D%22.55%22%2F%3E%3Cpath%20d%3D%22M9%2061q11-8%2022%200t22%200%2022%200%2022%200%22%20opacity%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2266%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2283%22%20cy%3D%2242%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2243%22%20r%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
-.destinations a[data-era="p4"] { --hover-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2272%22%20viewBox%3D%220%200%2096%2072%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22s%22%3E%3Cstop%20stop-color%3D%22%23ff4063%22%2F%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23f88731%22%2F%3E%3Cstop%20offset%3D%22.53%22%20stop-color%3D%22%23f7db51%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%2349cfb7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236632a0%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23s)%22%20stroke-width%3D%223%22%3E%3Cpath%20d%3D%22m4%2021%2015-10%2013%209%2016-10%2015%209%2016-10%2017%2010M4%2056l15-10%2013%209%2016-10%2015%209%2016-10%2017%2010%22%2F%3E%3Cpath%20opacity%3D%22.55%22%20d%3D%22m5%2027%2014-10%2013%209%2016-10%2015%209%2016-10%2017%2010M5%2062l14-10%2013%209%2016-10%2015%209%2016-10%2017%2010%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.destinations a[data-era="p4"] { --hover-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2272%22%20viewBox%3D%220%200%2096%2072%22%3E%3Cg%20fill%3D%22%23fff0a4%22%3E%3Cpath%20d%3D%22m28%2010%202%205%205%202-5%202-2%205-2-5-5-2%205-2Zm43%2020%201%203%203%201-3%201-1%203-1-3-3-1%203-1ZM56%2055l2%204%204%202-4%201-2%204-1-4-4-1%204-2Z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23fff7bd%22%20opacity%3D%22.53%22%20d%3D%22M43%207h2v13h-2Zm34%2042h3v19h-3ZM15%2034h2v18h-2Z%22%2F%3E%3C%2Fsvg%3E"); }
 .destinations a[data-era="p5"] { --hover-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2272%22%20viewBox%3D%220%200%2096%2072%22%3E%3Cdefs%3E%3Cpath%20id%3D%22s%22%20d%3D%22m0-15%204.6%209.7%2010.7%201.4-7.9%207.5%202%2010.6L0%209l-9.4%205.2%202-10.6-7.9-7.5%2010.7-1.4Z%22%2F%3E%3C%2Fdefs%3E%3Cg%20stroke-width%3D%221.5%22%3E%3Cg%20transform%3D%22translate(18%2017)%20rotate(-17)%22%3E%3Cuse%20href%3D%22%23s%22%20fill%3D%22%23111%22%20stroke%3D%22%23fff%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.61)%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.32)%22%20fill%3D%22%23ca1023%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(67%2026)%20rotate(14)%20scale(1.3)%22%3E%3Cuse%20href%3D%22%23s%22%20fill%3D%22%23d01123%22%20stroke%3D%22%23111%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.66)%22%20fill%3D%22%23111%22%20stroke%3D%22%23fff%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.27)%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(37%2055)%20rotate(-5)%20scale(.85)%22%3E%3Cuse%20href%3D%22%23s%22%20fill%3D%22%23fff%22%20stroke%3D%22%23111%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.63)%22%20fill%3D%22%23c71024%22%20stroke%3D%22%23111%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.29)%22%20fill%3D%22%23111%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(86%2057)%20rotate(24)%20scale(.72)%22%3E%3Cuse%20href%3D%22%23s%22%20fill%3D%22%23111%22%20stroke%3D%22%23fff%22%2F%3E%3Cuse%20href%3D%22%23s%22%20transform%3D%22scale(.57)%22%20fill%3D%22%23d01123%22%20stroke%3D%22%23fff%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
 .destinations a[data-era="mementos"] { --hover-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2272%22%20viewBox%3D%220%200%2096%2072%22%3E%3Cdefs%3E%3Cpath%20id%3D%22r%22%20d%3D%22M35-18%2060%200%2035%2018%2060%2036%2035%2054%2060%2072%2035%2090%22%2F%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%3E%3Cuse%20href%3D%22%23r%22%20stroke%3D%22%2314070b%22%20stroke-width%3D%2223%22%2F%3E%3Cuse%20href%3D%22%23r%22%20stroke%3D%22%23851c2f%22%20stroke-width%3D%2220%22%20stroke-dasharray%3D%222%204%22%2F%3E%3Cuse%20href%3D%22%23r%22%20stroke%3D%22%23d1a7a7%22%20stroke-width%3D%2213%22%2F%3E%3Cuse%20href%3D%22%23r%22%20stroke%3D%22%2326090f%22%20stroke-width%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
 
@@ -166,18 +186,14 @@
   animation: vertical-flow 2.6s linear infinite;
 }
 
-.destinations a[data-era="p4"]:is(:hover, :focus-visible)::after {
-  animation: vertical-flow 2.6s linear infinite, crt-color 3.1s steps(1, end) infinite;
-}
-
 @keyframes vertical-flow {
   to { background-position-y: -72px; }
 }
 
-@keyframes crt-color {
-  0%, 89%, 100% { filter: none; }
-  90%, 94% { filter: hue-rotate(48deg) saturate(1.4); }
-  92%, 96% { filter: hue-rotate(-42deg) saturate(1.2); }
+@keyframes crt-glitch {
+  0%, 84%, 98%, 100% { filter: none; transform: none; clip-path: inset(0); }
+  86%, 93% { filter: hue-rotate(92deg) saturate(2); transform: translateX(8px); clip-path: inset(33% 0 16%); }
+  89%, 95% { filter: hue-rotate(-47deg) contrast(1.4); transform: translateX(-6px); clip-path: inset(0 0 24%); }
 }
 
 .vanNav[data-trip="departing"] .trigger::before,
@@ -213,5 +229,5 @@
   .vanNav[data-trip] .vehicle { animation: none; }
   .destinations, .destinations a, .trigger::after { transition: none; }
   .destinations a:is(:hover, :focus-visible)::after,
-  .destinations a[data-era="p4"]:is(:hover, :focus-visible)::after { animation: none; transition: none; }
+  .destinations a[data-era="p4"]:is(:hover, :focus-visible)::before { animation: none; transition: none; }
 }

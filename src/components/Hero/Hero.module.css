@@ -670,6 +670,7 @@ html {
     max-width: 100%;
     height: 85px;
     transform: none;
+    transform-origin: center;
   }
 
   .tri-nav .tri-item:nth-child(1) .tri-svg,
