@@ -112,7 +112,7 @@
   filter: drop-shadow(1.2px 0 0 rgba(0,255,255,0.5)) drop-shadow(-1.2px 0 0 rgba(255,0,180,0.4));
 }
 
-/* Projects: tinta, estrellas y recortes de cómic. Contact: rojo profundo y vías. */
+/* Projects: recorte de cómic. Contact: vagones en penumbra. */
 .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) {
   --era-accent: #fff5f0;
   --era-soft: #e9e1dc;
@@ -125,43 +125,62 @@
 }
 
 .navbar:not(.business)[data-era="p5"] {
-  --bar-edge: #d7192c;
-  --bar-pattern: url('/IMG/persona-stars.svg');
-  --bar-highlight: #ba1325;
-  --bar-hover: #a6071a;
-  background: linear-gradient(164deg, #17171a 0 34%, #2c151c 34% 36%, #130d11 36% 74%, #6e0b18 74% 75%, #200c13 75%);
+  --bar-edge: #ad2031;
+  --bar-hover: #921225;
+  background: linear-gradient(166deg, #17171a 0 68%, #261218 68% 70%, #141115 70%);
+}
+
+.navbar:not(.business)[data-era="p5"]::before {
+  background: url('/IMG/persona-stars.svg') 69% center / 57px auto no-repeat;
+  opacity: .19;
 }
 
 .navbar:not(.business)[data-era="mementos"] {
-  --bar-edge: #8d3140;
-  --bar-pattern: url('/IMG/mementos-tracks.svg');
-  --bar-highlight: #7a2033;
-  --bar-hover: #622338;
-  background: linear-gradient(174deg, #4a0a16 0%, #260a12 53%, #0f090e 54% 100%);
+  --bar-edge: #70313d;
+  --bar-hover: #552133;
+  background: linear-gradient(180deg, #231218, #130d12);
 }
 
-.navbar:not(.business):is([data-era="p5"], [data-era="mementos"])::before {
-  background: var(--bar-pattern) center / 72px 54px repeat;
-  mask-image: linear-gradient(90deg, transparent 3%, #000 40% 62%, transparent 93%);
-  opacity: .29;
+.train { display: none; }
+
+.navbar[data-era="mementos"] .train {
+  position: absolute;
+  inset: auto 0 3px;
+  display: flex;
+  gap: 5px;
+  padding-inline: 5px;
+  height: 20px;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, #000 0 39%, transparent 47% 53%, #000 61%);
 }
 
-.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brand::before {
+.wagon {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #57313a;
+  border-bottom: 3px solid #0a080b;
+  border-radius: 5px 3px 2px 1px;
+  background: linear-gradient(#2b161e, #201017);
+}
+
+.wagon::after {
   content: '';
   position: absolute;
-  inset: 1px -14px;
-  background: var(--bar-highlight);
-  clip-path: polygon(13% 6%, 100% 0, 88% 95%, 0 100%);
+  right: 12%;
+  top: 4px;
+  width: 5px;
+  height: 5px;
+  background: #b32539;
+  box-shadow: 0 0 4px #b3253970;
+  transform: rotate(-12deg);
 }
 
-.navbar:not(.business)[data-era="mementos"] .brand::before {
-  inset-inline: -16px;
-  background: linear-gradient(155deg, #a34b56 0 8%, #43121d 8% 87%, #a34b56 87% 91%, #261017 91%);
-  clip-path: polygon(7% 12%, 85% 0, 100% 40%, 91% 88%, 15% 100%, 0 60%);
-}
+.wagon:nth-child(3n + 2)::after { transform: rotate(11deg); }
+.wagon:nth-child(3n)::after { transform: rotate(27deg); }
 
 .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brandLogo {
-  position: relative;
+  filter: none;
 }
 
 .brand {

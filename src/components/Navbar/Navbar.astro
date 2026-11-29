@@ -25,6 +25,11 @@ const links = [
   data-variant={variant}
   data-era="p3"
 >
+  {!isBusiness && (
+    <div class={styles.train} aria-hidden="true">
+      {Array.from({ length: 10 }, () => <span class={styles.wagon}></span>)}
+    </div>
+  )}
   <div class={styles.links}>
     {links.map((l) => (
       <a href={l.href} class={styles.link}>{l.label}</a>
