@@ -293,7 +293,7 @@
 ════════════════════════════════════════ */
 .card {
   display:     grid;
-  grid-template-columns: clamp(160px, 22vw, 240px) 1fr;
+  grid-template-columns: clamp(160px, 22vw, 240px) minmax(0, 1fr);
   grid-template-rows:    auto;
   gap:         clamp(20px, 3vw, 40px);
   align-items: start;
@@ -305,7 +305,7 @@
 
 /* alterna dirección */
 .card[style*="--alt: 1"] {
-  grid-template-columns: 1fr clamp(160px, 22vw, 240px);
+  grid-template-columns: minmax(0, 1fr) clamp(160px, 22vw, 240px);
 }
 .card[style*="--alt: 1"] .starSide  { order: 2; }
 .card[style*="--alt: 1"] .dialogSide { order: 1; }
@@ -581,13 +581,13 @@
   padding-top:    clamp(8px, 2vw, 20px);
 }
 
-/* ── FILA TÍTULO (botón título + botón GitHub) ── */
+/* Título, repositorio y tecnologías sobre el globo. */
 .titleRow {
-  display:      flex;
-  align-items:  flex-start;
-  gap:          8px;
-  margin-left:  clamp(36px, 4vw, 48px);
-  align-self:   flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-inline: clamp(20px, 4vw, 48px) clamp(12px, 3vw, 32px);
 }
 
 /* ── TÍTULO BTN ── */
@@ -828,100 +828,72 @@
   55%,100%{ opacity:0; transform:translateY(3px); }
 }
 
-/* ════════════════════════════════════════
-   TECH TAGS — mini cartas con la misma
-   estética del globo de texto (TextBox):
-   paralelogramo recortado a mano, capa
-   sombra + borde blanco + cuerpo de color.
-   Capas:
-   1. techCardShadow — offset, color opuesto, detrás
-   2. techCardWhite   — borde blanco (clip mayor)
-   3. techCardBody    — cuerpo de color (clip menor)
-   4. techTagText       — encima de todo
-════════════════════════════════════════ */
 .techTags {
-  display:     flex;
-  flex-wrap:   wrap;
-  gap:         10px;
-  margin-top:  -2px; /* pegado al TextBox, no separado */
-  align-items: center;
-  padding:        2px 4px 10px 4px;
-  position:       relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-width: 100%;
+  margin: 0 0 0 auto;
+  padding: 0 3px 3px 0;
+  list-style: none;
 }
 
 .techTag {
-  position:     relative;
-  display:      inline-flex;
-  align-items:  center;
-  justify-content: center;
-  min-width:    72px;
-  height:       36px;
-  padding:      0 4px;
-  cursor:       default;
-  animation:    tagPop calc(0.4s + var(--ti, 0) * 0.08s) cubic-bezier(0.22,1,0.36,1) both;
-  animation-delay: calc(var(--ti, 0) * 0.07s + 0.3s);
-  transition:   transform 0.15s;
-  transform:    skewX(-6deg);
-  transform-origin: left center;
-  z-index:      1;
-}
-.techTag:hover {
-  transform: skewX(-6deg) scale(1.08);
-  z-index:   2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 42px;
+  aspect-ratio: 1;
 }
 
-@keyframes tagPop {
-  from { opacity: 0; transform: skewX(-6deg) scale(0.4); }
-  to   { opacity: 1; transform: skewX(-6deg) scale(1);   }
+.techCardShadow, .techCardWhite, .techCardBody {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(5% 0, 100% 0, 96% 100%, 0 94%);
+  animation: techFrame 1s linear infinite;
+  animation-delay: calc(var(--ti) * -80ms);
 }
 
-/* Sombra — offset mínimo, color opuesto, detrás */
 .techCardShadow {
-  position:  absolute;
-  inset:     0;
   background: var(--r);
-  clip-path: polygon(6% 0%, 100% 0%, 90% 100%, 0% 87%);
   transform: translate(3px, 3px);
 }
-.techTag:nth-child(even) .techCardShadow { background: var(--y); }
-.techTag:nth-child(3n)   .techCardShadow { background: var(--b); }
 
-/* Borde blanco — mismo clip-path que TextBox, un poco más grande */
-.techCardWhite {
-  position:  absolute;
-  inset:     0;
-  background: var(--w);
-  clip-path: polygon(6% 0%, 100% 0%, 90% 100%, 0% 87%);
-}
+.techCardWhite { background: var(--w); }
 
-/* Cuerpo de color — clip-path levemente más chico → borde visible */
 .techCardBody {
-  position:  absolute;
-  inset:     2px;
+  inset: 2px;
   background: var(--b);
-  clip-path: polygon(6% 0%, 100% 0%, 90% 100%, 0% 87%);
 }
-.techTag:nth-child(even) .techCardBody { background: var(--r); }
-.techTag:nth-child(3n)   .techCardBody { background: var(--b); }
 
-/* Texto — encima de todo */
+.techTag:nth-child(even) .techCardShadow { background: var(--y); }
+.techTag:nth-child(even) .techCardBody { background: var(--r); }
+.techTag:nth-child(3n) .techCardBody { background: var(--b); }
+
+@keyframes techFrame {
+  25% { clip-path: polygon(5% 0, 98% 2%, 96% 100%, 1% 94%); }
+  50% { clip-path: polygon(6% 2%, 100% 0, 94% 100%, 0 93%); }
+  75% { clip-path: polygon(5% 0, 100% 0, 96% 98%, 1% 94%); }
+}
+
+.techIcon {
+  width: 21px;
+  height: 21px;
+}
+
 .techTagText {
-  position:       relative;
-  z-index:        3;
-  font-family:    'Arial Black','Arial',sans-serif;
-  font-size:      9px;
-  font-weight:    900;
-  color:          var(--w);
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  text-align:     center;
-  padding:        0 6px;
-  text-shadow:    1px 1px 0 rgba(0,0,0,0.9);
-  line-height:    1.1;
-  word-break:     break-word;
-  white-space:    normal;
-  transform:      skewX(6deg);
-  pointer-events: none;
+  max-width: 100%;
+  padding-inline: 4px;
+  color: var(--w);
+  font: 900 9px/1.05 Arial, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techCardShadow, .techCardWhite, .techCardBody { animation: none; }
 }
 
 /* ════════════════════════════════════════
@@ -963,5 +935,10 @@
       8px 68%, 2px 54%, 8px 40%, 4px 28%, 12px 14%
     );
   }
+  .techTags {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+
   .headerFuse { margin-top: -40px; }
 }
