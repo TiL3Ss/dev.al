@@ -590,6 +590,15 @@
   margin-inline: clamp(20px, 4vw, 48px) clamp(12px, 3vw, 32px);
 }
 
+.titleActions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  animation: titleBob 3.5s ease-in-out infinite;
+  transform-origin: left center;
+}
+
 /* ── TÍTULO BTN ── */
 .titleBtn {
   display:      flex;
@@ -601,12 +610,10 @@
   padding:      0;
   width:        fit-content;
   position:     relative;
-  animation:    titleBob 3.5s ease-in-out infinite;
-  transform-origin: left center;
 }
 
 /* ── BOTÓN GITHUB — misma estética que .titleMain (caja negra,
-   borde blanco, skew, hover a rojo) pero cuadrado, solo ícono. ── */
+   borde blanco y el mismo sesgo. ── */
 .githubBtn {
   display:        flex;
   align-items:    center;
@@ -619,16 +626,11 @@
   border-bottom:  3px solid var(--w);
   text-decoration: none;
   transition:     background 0.12s, border-color 0.12s;
-  animation:      githubBob 3.5s ease-in-out infinite 0.15s;
-  transform-origin: center;
+  transform:      skewX(-6deg);
 }
 .githubBtn:hover {
   background:   var(--r);
   border-color: var(--r);
-}
-@keyframes githubBob {
-  0%,100% { transform: skewX(-6deg) translateY(0);   }
-  50%      { transform: skewX(-6deg) translateY(-3px); }
 }
 .githubIcon {
   width:     20px;
@@ -844,7 +846,8 @@
   place-items: center;
   isolation: isolate;
   width: 42px;
-  aspect-ratio: 1;
+  height: 42px;
+  color: var(--w);
 }
 
 .techCardShadow, .techCardWhite, .techCardBody {
@@ -868,10 +871,6 @@
   background: var(--b);
 }
 
-.techTag:nth-child(even) .techCardShadow { background: var(--y); }
-.techTag:nth-child(even) .techCardBody { background: var(--r); }
-.techTag:nth-child(3n) .techCardBody { background: var(--b); }
-
 @keyframes techFrame {
   25% { clip-path: polygon(5% 0, 98% 2%, 96% 100%, 1% 94%); }
   50% { clip-path: polygon(6% 2%, 100% 0, 94% 100%, 0 93%); }
@@ -881,15 +880,8 @@
 .techIcon {
   width: 21px;
   height: 21px;
-}
-
-.techTagText {
-  max-width: 100%;
-  padding-inline: 4px;
-  color: var(--w);
-  font: 900 9px/1.05 Arial, sans-serif;
-  text-align: center;
-  overflow-wrap: anywhere;
+  filter: grayscale(1);
+  transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
