@@ -1,16 +1,14 @@
 ---
 import styles from './Business.module.css';
-import { getProjects, type Project } from '../../lib/projects';
+import { getPublicProjects, type Project } from '../../lib/projects';
 
 export const prerender = false;
 
-// Los proyectos vienen únicamente de Turso — sin datos hardcodeados
-// de respaldo. Si la tabla está vacía la sección no muestra nada.
 let projects: Project[] = [];
 try {
-  projects = await getProjects();
+  projects = await getPublicProjects();
 } catch (err) {
-  console.error('[BusinessProjects] No se pudo leer de Turso:', err);
+  console.error('[BusinessProjects] No se pudo cargar el catálogo:', err);
 }
 
 // Misma lógica de link de repo que la sección Projects principal.

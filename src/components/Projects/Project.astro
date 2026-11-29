@@ -2,39 +2,16 @@
 import styles from './Project.module.css';
 import { CodeXml } from 'lucide-astro';
 import TextBox from '../TextBox/TextBox.astro';
-import { getProjects } from '../../lib/projects';
+import { getPublicProjects, type Project } from '../../lib/projects';
 
 export const prerender = false;
 
-export interface Project {
-  id:       string;
-  title:    string;
-  description: string;
-  logo:     string;
-  logoAlt:  string;
-  techs:    string[];
-  link?:    string;
-}
-
-// Usa Turso cuando está configurado. El preview puede leer el catálogo publicado.
 let projects: Project[] = [];
 try {
-  if (process.env.VERCEL_ENV === 'preview' && !import.meta.env.TURSO_DATABASE_URL) {
-    // El catálogo publicado es de solo lectura para los previews sin Turso.
-    const response = await fetch('https://aldev.cl/api/projects', { signal: AbortSignal.timeout(3000) });
-    if (!response.ok) throw new Error('No se pudo consultar el catálogo público.');
-    const catalog: { projects: Project[] } = await response.json();
-    projects = catalog.projects;
-  } else {
-    projects = await getProjects();
-  }
+  projects = await getPublicProjects();
 } catch (err) {
-  // No silenciar el error: si Turso está mal configurado (env var faltante,
-  // columna con otro nombre, etc.) esto lo va a mostrar en la terminal de
-  // `pnpm dev` o en los logs de la función en Vercel.
-  console.error('[Projects] No se pudo leer de Turso:', err);
+  console.error('[Projects] No se pudo cargar el catálogo:', err);
 }
-
 
 function pentagonPoints(cx: number, cy: number, r: number) {
   return Array.from({ length: 5 }, (_, i) => {

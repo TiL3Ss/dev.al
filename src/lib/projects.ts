@@ -42,6 +42,18 @@ export async function getProjects(): Promise<Project[]> {
   return result.rows.map((r) => rowToProject(r as unknown as ProjectRow));
 }
 
+/** Carga el catálogo publicado si el preview no tiene Turso. */
+export async function getPublicProjects(): Promise<Project[]> {
+  if (process.env.VERCEL_ENV !== 'preview' || import.meta.env.TURSO_DATABASE_URL) {
+    return getProjects();
+  }
+
+  const response = await fetch('https://aldev.cl/api/projects', { signal: AbortSignal.timeout(3000) });
+  if (!response.ok) throw new Error('No se pudo consultar el catálogo público.');
+  const { projects }: { projects: Project[] } = await response.json();
+  return projects;
+}
+
 /** Inserta o reemplaza un proyecto (usado por POST /api/projects). */
 export async function upsertProject(p: Project, sortOrder = 0): Promise<void> {
   const client = getTursoClient();
