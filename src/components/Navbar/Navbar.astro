@@ -56,15 +56,17 @@ const links = [
     const nav = document.querySelector<HTMLElement>('[data-navbar][data-variant="p5"]');
     if (!nav) return;
 
-    const eraMap: { id: string; era: string }[] = [
+    const van = document.querySelector<HTMLElement>('[data-van-nav]');
+
+    const eraMap = [
       { id: 'Home', era: 'p3' },
       { id: 'Skills', era: 'p4' },
       { id: 'Projects', era: 'p5' },
       { id: 'Contacts', era: 'p5' },
     ];
     const sections = eraMap
-      .map(({ id, era }) => ({ el: document.getElementById(id), era }))
-      .filter((s): s is { el: HTMLElement; era: string } => s.el !== null);
+      .map(({ id, era }) => ({ el: document.getElementById(id), id, era }))
+      .filter((s): s is { el: HTMLElement; id: string; era: string } => s.el !== null);
 
     if (sections.length === 0) return;
 
@@ -72,11 +74,12 @@ const links = [
     function updateEra() {
       const navHeight = nav!.offsetHeight;
       const y = window.scrollY + navHeight + 4;
-      let current = sections[0].era;
+      let current = sections[0];
       for (const s of sections) {
-        if (s.el.offsetTop <= y) current = s.era;
+        if (s.el.offsetTop <= y) current = s;
       }
-      nav!.setAttribute('data-era', current);
+      nav!.dataset.era = current.era;
+      if (van) van.dataset.theme = current.id === 'Contacts' ? 'mementos' : current.era;
       ticking = false;
     }
 

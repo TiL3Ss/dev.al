@@ -1,4 +1,12 @@
 .vanNav {
+  --frame-fill: #b70012;
+  --frame-hover: #e00016;
+  --frame-edge: #faf7f2;
+  --menu-fill: #111114;
+  --menu-ink: #f6f4ef;
+  --menu-shadow: #d00016;
+  --van-window: #a3dee7;
+  --van-light: #53ccff;
   --van-right: max(16px, env(safe-area-inset-right));
   --van-bottom: max(16px, env(safe-area-inset-bottom));
   position: fixed;
@@ -6,6 +14,41 @@
   bottom: var(--van-bottom);
   z-index: 510;
 }
+
+.vanNav[data-theme="p3"] {
+  --frame-fill: #122849;
+  --frame-hover: #1b3d66;
+  --frame-edge: #a1dbff;
+  --menu-fill: #101f39;
+  --menu-shadow: #37699d;
+  --van-window: #a6dfff;
+  --van-light: #67caff;
+}
+
+.vanNav[data-theme="p4"] {
+  --frame-fill: #e1a912;
+  --frame-hover: #ffd849;
+  --frame-edge: #fff3b2;
+  --menu-fill: #ffe05a;
+  --menu-ink: #241700;
+  --menu-shadow: #593d00;
+  --van-window: #e9e3b9;
+  --van-light: #92e8ff;
+}
+
+.vanNav[data-theme="mementos"] {
+  --frame-fill: #680d1b;
+  --frame-hover: #8c1428;
+  --frame-edge: #ffe8e4;
+  --menu-fill: #4b0b17;
+  --menu-ink: #fff;
+  --menu-shadow: #000;
+  --van-window: #b4b4c0;
+  --van-light: #ff4150;
+}
+
+.vanArt .windows { fill: var(--van-window); }
+.vanArt .headlights { fill: var(--van-light); stroke: #fff; }
 
 .trigger {
   position: relative;
@@ -33,16 +76,17 @@
 }
 
 .trigger::before {
-  background: #faf7f2;
+  background: var(--frame-edge);
 }
 
 .trigger::after {
   inset: 3px;
-  background: #b70012;
+  background: var(--frame-fill);
+  transition: background .2s;
 }
 
 .trigger:hover::after {
-  background: #e00016;
+  background: var(--frame-hover);
 }
 
 .trigger:focus-visible,
@@ -64,16 +108,19 @@
   min-width: 152px;
   max-width: calc(100vw - 32px);
   border: 2px solid #f6f4ef;
-  background: #111114;
-  box-shadow: 4px 4px 0 #d00016;
+  background: var(--menu-fill);
+  box-shadow: 4px 4px 0 var(--menu-shadow);
+  transition: background .2s, box-shadow .2s;
 }
 
 .destinations a {
+  position: relative;
+  overflow: hidden;
   display: block;
   min-height: 44px;
   padding: 11px 14px;
   border-inline-start: 3px solid transparent;
-  color: #f6f4ef;
+  color: var(--menu-ink);
   font: 900 14px/1.45 Arial, sans-serif;
   letter-spacing: .08em;
   text-decoration: none;
@@ -90,6 +137,47 @@
   background: var(--hover-bg);
   color: var(--hover-ink);
   border-inline-start-color: var(--hover-edge);
+}
+
+.destinations a:is([data-era="p3"], [data-era="p4"])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .16s;
+}
+
+.destinations a[data-era="p3"]::after {
+  background:
+    radial-gradient(circle at 85% 70%, transparent 4px, #9ae3ff99 5px, transparent 6px),
+    radial-gradient(circle at 74% 43%, transparent 2px, #9ae3ff99 3px, transparent 4px),
+    radial-gradient(ellipse at 100% 105%, transparent 25%, #67caff66 26% 27%, transparent 29% 35%, #67caff44 36% 37%, transparent 39%);
+}
+
+.destinations a[data-era="p4"]::after {
+  background: linear-gradient(90deg, #ff5564, #ffc644, #a8d750, #54cbdc, #a576f7) bottom / 100% 4px no-repeat;
+  border-bottom: 1px solid #261900;
+}
+
+.destinations a:is([data-era="p3"], [data-era="p4"]):is(:hover, :focus-visible)::after { opacity: 1; }
+
+.destinations a[data-era="p3"]:is(:hover, :focus-visible)::after {
+  animation: water-drift 1.8s ease-in-out infinite alternate;
+}
+
+.destinations a[data-era="p4"]:is(:hover, :focus-visible)::after {
+  animation: crt-glitch 3.1s steps(1, end) infinite;
+}
+
+@keyframes water-drift {
+  to { transform: translateY(-7px) scale(1.04); }
+}
+
+@keyframes crt-glitch {
+  0%, 89%, 100% { transform: none; clip-path: inset(0); }
+  90%, 94% { transform: translateX(-5px); clip-path: inset(0 0 2px); }
+  92%, 96% { transform: translateX(5px); clip-path: inset(0 0 1px); }
 }
 
 .vanNav[data-trip="departing"] .trigger::before,
@@ -123,5 +211,6 @@
 @media (prefers-reduced-motion: reduce) {
   .trigger::before, .trigger::after,
   .vanNav[data-trip] .vehicle { animation: none; }
-  .destinations a { transition: none; }
+  .destinations, .destinations a, .trigger::after { transition: none; }
+  .destinations a[data-era]:is(:hover, :focus-visible)::after { animation: none; transition: none; }
 }

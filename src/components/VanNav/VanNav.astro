@@ -9,22 +9,34 @@ const destinations = [
 ];
 ---
 
-<div class={styles.vanNav} data-van-nav>
+<div class={styles.vanNav} data-van-nav data-theme="p3">
   <button type="button" class={styles.trigger} popovertarget="van-destinations" aria-label="Elegir sección">
     <span class={styles.vehicle} data-van-vehicle>
-      <svg viewBox="0 0 68 42" width="58" height="36" aria-hidden="true">
-        <path fill="#f6f4ef" d="m2 34 8-3 54 1-7 7-31-1-11 2Z"/>
-        <path fill="#101012" stroke="#f6f4ef" stroke-width="2" stroke-linejoin="round"
-          d="M8 28 10 12l6-5 25 1 11 5 6 12 6 3v6H7Z"/>
-        <path fill="#a3dee7" d="m16 12 13 1v10H14l1-9Zm17 1 8 1v9h-8Zm12 2 5 2 4 7-9-1Z"/>
-        <path fill="none" stroke="#f6f4ef" stroke-width="1.2" d="m12 27 34 1m-13-13v15m24-2 4 1"/>
-        <g fill="#111" stroke="#fff" stroke-width="2.5">
-          <circle cx="19" cy="34" r="5.4"/>
-          <circle cx="51" cy="34" r="5.4"/>
+      <svg class={styles.vanArt} viewBox="0 0 84 54" width="62" height="42" aria-hidden="true">
+        <path fill="#131318" opacity=".8" d="m5 45 47-4 27 4-29 6-37-2Z"/>
+        <path d="M19 33C4 37 1 29 7 24c3-2 6-3 5-7" fill="none" stroke="#f0ede7" stroke-width="5" stroke-linecap="round"/>
+        <path d="M19 33C4 37 1 29 7 24c3-2 6-3 5-7" fill="none" stroke="#17171b" stroke-width="2.7" stroke-linecap="round"/>
+        <path fill="#0d0e11" stroke="#f2efea" stroke-width="1.6" stroke-linejoin="round"
+          d="m14 38 1-20 10-9 29-4 14 8 7 14 4 5-1 9-18 7-39-4Z"/>
+        <path fill="#363840" d="m15 33 37 4 6 10-37-4Z"/>
+        <path fill="#23242b" d="m54 5 14 8 7 14 4 5-19 6-7-8Z"/>
+        <path fill="#555866" d="m25 9 29-4 14 8-14 4-38 4Z"/>
+        <path fill="#eac64a" d="m48 6 5-1 14 8-6 2Zm13 11 5-1 6 12-6 2-7 5-7 1 12-10Z"/>
+        <path class={styles.windows} d="m19 23 12-3-1 9-12-1Zm16-4 15-2 2 13-17-1Zm21-1 4-1 4 8-6 2Zm9-2 3-1 5 10-5 1Z"/>
+        <path fill="none" stroke="#90929f" stroke-width="1" d="m32 30-1 9m21-6 3 8m-35-7 31 3"/>
+        <path fill="#c6c9cf" d="m61 37 8-3 4 1-1 5-10 3Zm-2 7 18-6 1 2-18 7Z"/>
+        <path fill="none" stroke="#626773" stroke-width="1" d="m63 38 7-3m-7 5 6-3"/>
+        <g class={styles.headlights} stroke-width="1.15">
+          <path d="M55 35q3-5 8-2-1 5-6 6-2-1-2-4Zm17-5q2-4 5-2 1 4-3 5-2 0-2-3Z"/>
         </g>
-        <g fill="#e60012">
-          <circle cx="19" cy="34" r="1.8"/>
-          <circle cx="51" cy="34" r="1.8"/>
+        <path fill="#202530" d="m59 34 1 3-2 1-1-3Zm15-5 2 1-1 2-1-1Z"/>
+        <g fill="#101015" stroke="#fff" stroke-width="2" transform="rotate(-7 40 42)">
+          <ellipse cx="24" cy="41" rx="4.7" ry="6"/>
+          <ellipse cx="48" cy="44" rx="5.3" ry="6.5"/>
+        </g>
+        <g fill="#a4a7ad">
+          <ellipse cx="24" cy="43" rx="1.6" ry="2.3"/>
+          <ellipse cx="48" cy="45" rx="1.8" ry="2.5"/>
         </g>
       </svg>
     </span>
