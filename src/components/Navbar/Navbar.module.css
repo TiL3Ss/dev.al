@@ -112,26 +112,56 @@
   filter: drop-shadow(1.2px 0 0 rgba(0,255,255,0.5)) drop-shadow(-1.2px 0 0 rgba(255,0,180,0.4));
 }
 
-/* ── P5 — Tokio, rojo/negro cómic (Projects, Contact) ──
-   Mismo lenguaje que el resto de esas secciones: inclinado, cajas
-   sólidas de borde grueso, Arial Black. */
-.navbar:not(.business)[data-era="p5"] {
-  --era-bg1:      #1a0000;
-  --era-bg2:      #330000;
-  --era-accent:   #fff5f0;
-  --era-soft:     rgba(255,245,240,0.5);
-  --era-border:   rgba(220,0,0,0.55);
-  --era-skew:     -6deg;
-  --era-radius:   0px;
-  --era-font:     'Arial Black', Arial, sans-serif;
-  --era-tracking: 0.5px;
+/* Projects: tinta, estrellas y recortes de cómic. Contact: rojo profundo y vías. */
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) {
+  --era-accent: #fff5f0;
+  --era-soft: #e9e1dc;
+  --era-skew: -6deg;
+  --era-radius: 0;
+  --era-font: 'Arial Black', Arial, sans-serif;
+  --era-tracking: .5px;
+  border-bottom-color: var(--bar-edge);
+  box-shadow: 0 2px 0 #000, 0 5px 16px #0008;
 }
-.navbar:not(.business)[data-era="p5"]::before {
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px,
-    transparent 2px, transparent 12px
-  );
+
+.navbar:not(.business)[data-era="p5"] {
+  --bar-edge: #d7192c;
+  --bar-pattern: url('/IMG/persona-stars.svg');
+  --bar-highlight: #ba1325;
+  --bar-hover: #a6071a;
+  background: linear-gradient(164deg, #17171a 0 34%, #2c151c 34% 36%, #130d11 36% 74%, #6e0b18 74% 75%, #200c13 75%);
+}
+
+.navbar:not(.business)[data-era="mementos"] {
+  --bar-edge: #8d3140;
+  --bar-pattern: url('/IMG/mementos-tracks.svg');
+  --bar-highlight: #7a2033;
+  --bar-hover: #622338;
+  background: linear-gradient(174deg, #4a0a16 0%, #260a12 53%, #0f090e 54% 100%);
+}
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"])::before {
+  background: var(--bar-pattern) center / 72px 54px repeat;
+  mask-image: linear-gradient(90deg, transparent 3%, #000 40% 62%, transparent 93%);
+  opacity: .29;
+}
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brand::before {
+  content: '';
+  position: absolute;
+  inset: 1px -14px;
+  background: var(--bar-highlight);
+  clip-path: polygon(13% 6%, 100% 0, 88% 95%, 0 100%);
+}
+
+.navbar:not(.business)[data-era="mementos"] .brand::before {
+  inset-inline: -16px;
+  background: linear-gradient(155deg, #a34b56 0 8%, #43121d 8% 87%, #a34b56 87% 91%, #261017 91%);
+  clip-path: polygon(7% 12%, 85% 0, 100% 40%, 91% 88%, 15% 100%, 0 60%);
+}
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brandLogo {
+  position: relative;
 }
 
 .brand {
@@ -238,12 +268,38 @@
 .navbar:not(.business)[data-era="p4"] .link:hover::after { transform: scale(1); opacity: 0.22; }
 .navbar:not(.business)[data-era="p4"] .link:hover { color: var(--era-accent); }
 
-/* P5: marca diagonal tipo cómic, más gruesa */
-.navbar:not(.business)[data-era="p5"] .link::after {
-  left: 7px; right: 7px; height: 3px;
-  transform: scaleX(0) skewX(-20deg);
+/* Las opciones activas y el foco usan la paleta de su sección. */
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .links {
+  gap: clamp(3px, 1.15vw, 17px);
+  padding: 2px 3px;
 }
-.navbar:not(.business)[data-era="p5"] .link:hover::after { transform: scaleX(1) skewX(-20deg); }
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link {
+  font-weight: 800;
+  color: var(--era-soft);
+}
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link::after {
+  left: 4px;
+  right: 4px;
+  height: 2px;
+  transform: scaleX(0) skewX(-22deg);
+}
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link:is(:hover, :focus-visible, [aria-current="location"]) {
+  color: #fff;
+  background: var(--bar-hover);
+}
+
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link:is(:hover, :focus-visible, [aria-current="location"])::after {
+  transform: scaleX(1) skewX(-22deg);
+}
+
+.navbar:not(.business)[data-era="mementos"] .link::after {
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #e6b7b5 0 3px, transparent 3px 6px);
+  border-bottom: 1px solid #e6b7b5;
+}
 
 .toggle {
   grid-column:    3;
@@ -313,12 +369,12 @@
 
 /* P5: caja negra sólida con borde blanco, mismo lenguaje que los
    demás botones cómic del sitio (titleBtn/githubBtn) */
-.navbar:not(.business)[data-era="p5"] .toggle {
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .toggle {
   background:   #0a0a0a;
-  color:        var(--era-accent);
-  border:       2px solid var(--era-accent);
+  color:        #fff5f0;
+  border:       2px solid #fff5f0;
 }
-.navbar:not(.business)[data-era="p5"] .toggle:hover {
+.navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .toggle:hover {
   background:   #dc0000;
   color:        #fff;
   border-color: #dc0000;
@@ -367,4 +423,32 @@
   .navbar { grid-template-columns: auto 1fr; }
   .brand { grid-column: 1; justify-content: flex-start; }
   .toggle { grid-column: 2; }
+
+  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    column-gap: 5px;
+    padding-inline: 8px;
+  }
+  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+  }
+  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link {
+    display: grid;
+    place-items: center;
+    min-height: 20px;
+    padding: 2px 0;
+    font-size: clamp(8px, 2.35vw, 10px);
+    letter-spacing: .1px;
+  }
+  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brand {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .toggle {
+    grid-column: 3;
+    grid-row: 1;
+    padding-inline: 8px;
+  }
 }

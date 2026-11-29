@@ -62,7 +62,7 @@ const links = [
       { id: 'Home', era: 'p3' },
       { id: 'Skills', era: 'p4' },
       { id: 'Projects', era: 'p5' },
-      { id: 'Contacts', era: 'p5' },
+      { id: 'Contacts', era: 'mementos' },
     ];
     const sections = eraMap
       .map(({ id, era }) => ({ el: document.getElementById(id), id, era }))
@@ -70,6 +70,8 @@ const links = [
 
     if (sections.length === 0) return;
 
+    const links = nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]');
+    let activeSection: string | undefined;
     let ticking = false;
     function updateEra() {
       const navHeight = nav!.offsetHeight;
@@ -78,8 +80,15 @@ const links = [
         const scrollInset = parseFloat(getComputedStyle(s.el).scrollMarginTop) || 0;
         if (s.el.getBoundingClientRect().top <= Math.max(navHeight, scrollInset) + 4) current = s;
       }
-      nav!.dataset.era = current.era;
-      if (van) van.dataset.theme = current.id === 'Contacts' ? 'mementos' : current.era;
+      if (activeSection !== current.id) {
+        activeSection = current.id;
+        nav!.dataset.era = current.era;
+        if (van) van.dataset.theme = current.era;
+        for (const link of links) {
+          if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
       ticking = false;
     }
 
