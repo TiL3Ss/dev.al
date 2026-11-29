@@ -73,10 +73,10 @@ const links = [
     let ticking = false;
     function updateEra() {
       const navHeight = nav!.offsetHeight;
-      const y = window.scrollY + navHeight + 4;
       let current = sections[0];
       for (const s of sections) {
-        if (s.el.offsetTop <= y) current = s;
+        const scrollInset = parseFloat(getComputedStyle(s.el).scrollMarginTop) || 0;
+        if (s.el.getBoundingClientRect().top <= Math.max(navHeight, scrollInset) + 4) current = s;
       }
       nav!.dataset.era = current.era;
       if (van) van.dataset.theme = current.id === 'Contacts' ? 'mementos' : current.era;

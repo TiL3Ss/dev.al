@@ -16,6 +16,8 @@ const destinations = [
         <path fill="#131318" opacity=".8" d="m5 45 47-4 27 4-29 6-37-2Z"/>
         <path d="M19 33C4 37 1 29 7 24c3-2 6-3 5-7" fill="none" stroke="#f0ede7" stroke-width="5" stroke-linecap="round"/>
         <path d="M19 33C4 37 1 29 7 24c3-2 6-3 5-7" fill="none" stroke="#17171b" stroke-width="2.7" stroke-linecap="round"/>
+        <path fill="#101015" stroke="#f2efea" stroke-width="1.6" stroke-linejoin="round" d="M23 13 24 3l9 7ZM45 8l6-6 6 7Z"/>
+        <path fill="#777987" d="m26 6 4 4-4 1Zm25-2 4 4-6-1Z"/>
         <path fill="#0d0e11" stroke="#f2efea" stroke-width="1.6" stroke-linejoin="round"
           d="m14 38 1-20 10-9 29-4 14 8 7 14 4 5-1 9-18 7-39-4Z"/>
         <path fill="#363840" d="m15 33 37 4 6 10-37-4Z"/>
@@ -44,7 +46,7 @@ const destinations = [
 
   <nav class={styles.destinations} id="van-destinations" popover aria-label="Destinos de la furgoneta">
     {destinations.map(({ id, label, era }) => (
-      <a href={'#' + id} data-era={era}>{label}</a>
+      <a href={'#' + id} data-era={era}><span>{label}</span></a>
     ))}
   </nav>
 </div>

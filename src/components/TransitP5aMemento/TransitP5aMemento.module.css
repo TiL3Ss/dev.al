@@ -1,11 +1,10 @@
 /* El rojo de Projects enlaza con el fondo de Contact. */
 .transit {
   position:    relative;
-  z-index:     1;
+  z-index:     3;
   width:       100%;
   height:      clamp(86px, 13vh, 132px);
   margin-top:  -1px;
-  overflow:    hidden;
   isolation:   isolate;
   background:  linear-gradient(180deg, #dc0000 15%, var(--contact-entry) 90%);
 }
@@ -18,21 +17,21 @@
   inset:      0;
   z-index:    2;
   background: #111111;
-  clip-path:  polygon(0 16%, 16% 12%, 33% 14%, 51% 7%, 71% 9%, 87% 3%, 100% 5%, 100% 63%, 0 78%);
+  clip-path:  polygon(0 31%, 16% 27%, 33% 23%, 51% 13%, 71% 12%, 87% 4%, 100% 0, 100% 67%, 0 98%);
 }
 .slashWhite1 {
   position:   absolute;
   inset:      0;
   z-index:    3;
   background: #ffffff;
-  clip-path:  polygon(0 30%, 16% 26%, 33% 28%, 51% 20%, 71% 21%, 87% 15%, 100% 18%, 100% 67%, 0 83%);
+  clip-path:  polygon(0 59%, 16% 55%, 33% 52%, 51% 42%, 71% 42%, 87% 34%, 100% 28%, 100% 43%, 87% 49%, 71% 58%, 51% 57%, 33% 68%, 16% 72%, 0 76%);
 }
 .slashRed {
   position:   absolute;
   inset:      0;
   z-index:    4;
   background: linear-gradient(180deg, #660611 36%, var(--contact-entry) 90%);
-  clip-path: polygon(0 48%, 16% 45%, 33% 48%, 51% 39%, 71% 43%, 87% 33%, 100% 37%, 100% 100%, 0 100%);
+  clip-path: polygon(0 94%, 16% 90%, 33% 86%, 51% 78%, 71% 77%, 87% 70%, 100% 64%, 100% 100%, 0 100%);
 }
 
 /* ── Partículas cayendo (no flotando hacia arriba, como en P4→P5) ── */
@@ -40,6 +39,7 @@
   position:       absolute;
   inset:          0;
   z-index:        6;
+  overflow:       hidden;
   pointer-events: none;
 }
 .particle {
@@ -69,38 +69,6 @@
   100% { opacity: 0;    transform: translateY(60px)  rotate(-150deg); }
 }
 
-/* ── Bloque de texto collage ── */
-.callCard {
-  position:       absolute;
-  top:            31%;
-  left:           50%;
-  transform:      translate(-50%, -50%);
-  margin:         0;
-  z-index:        10;
-  display:        flex;
-  align-items:    center;
-  justify-content: center;
-  gap:            clamp(2px, .65vw, 6px);
-  max-width:      92%;
-  pointer-events: none;
-}
-
-.letter {
-  display:     inline-block;
-  font-family: 'Arial Black', 'Arial', sans-serif;
-  font-size:   clamp(16px, 3.2vw, 34px);
-  font-weight: 900;
-  line-height: 1;
-  transform:   rotate(var(--angle));
-  background:  #111111;
-  color:       #ffffff;
-  border:      2px solid #111;
-  box-shadow:  2px 3px 0 #000a;
-  padding:     2px clamp(3px, 1vw, 9px) 4px;
-}
-.letter:nth-child(odd)  { background: #111111; color: #ffffff; border-color: #fff; }
-.letter:nth-child(even) { background: #ffffff; color: #111111; }
-.letter:nth-child(4) {
-  background: #dc0000;
-  color:      #ffffff;
+.transit .contactTitle {
+  top: 5px;
 }

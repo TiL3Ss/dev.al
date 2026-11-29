@@ -1,5 +1,6 @@
 ---
 import styles from './TransitP5aMemento.module.css';
+import collage from '../TransitP4P5/TransitP4P5.module.css';
 
 const letters = "CONTACT".split('');
 const angles = [-7, 5, -10, 8, -4, 6, -9];
@@ -29,9 +30,9 @@ const angles = [-7, 5, -10, 8, -4, 6, -9];
   </div>
 
   <!-- Bloque de texto collage -->
-  <h2 class={styles.callCard} aria-label="Contact">
+  <h2 class:list={[collage.callCard, styles.contactTitle]} aria-label="Contact">
     {letters.map((letter, i) => (
-      <span class={styles.letter} style={`--angle: ${angles[i]}deg`} aria-hidden="true">
+      <span class={collage.letter} style={`--angle: ${angles[i]}deg`} aria-hidden="true">
         {letter}
       </span>
     ))}
