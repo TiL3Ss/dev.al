@@ -768,7 +768,7 @@
 ════════════════════════════════════════ */
 .bottomBand {
   position: relative;
-  height: clamp(64px, 10vw, 180px);
+  height: clamp(36px, 6vw, 96px);
   margin-top: clamp(44px, 7vw, 108px);
   background: var(--r);
   clip-path: polygon(0 35%, 100% 0%, 100% 100%, 0 100%);

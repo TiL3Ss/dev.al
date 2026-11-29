@@ -1,0 +1,127 @@
+.vanNav {
+  --van-right: max(16px, env(safe-area-inset-right));
+  --van-bottom: max(16px, env(safe-area-inset-bottom));
+  position: fixed;
+  right: var(--van-right);
+  bottom: var(--van-bottom);
+  z-index: 510;
+}
+
+.trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.trigger::before,
+.trigger::after {
+  --frame: polygon(5% 2%, 100% 0, 94% 100%, 0 91%);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: var(--frame);
+  animation: frame-jitter 1s linear infinite;
+}
+
+.trigger::before {
+  background: #faf7f2;
+}
+
+.trigger::after {
+  inset: 3px;
+  background: #b70012;
+}
+
+.trigger:hover::after {
+  background: #e00016;
+}
+
+.trigger:focus-visible,
+.destinations a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.vehicle {
+  display: grid;
+  place-items: center;
+}
+
+.destinations {
+  position: fixed;
+  inset: auto var(--van-right) calc(var(--van-bottom) + 66px) auto;
+  margin: 0;
+  padding: 7px;
+  min-width: 152px;
+  max-width: calc(100vw - 32px);
+  border: 2px solid #f6f4ef;
+  background: #111114;
+  box-shadow: 4px 4px 0 #d00016;
+}
+
+.destinations a {
+  display: block;
+  min-height: 44px;
+  padding: 11px 14px;
+  border-inline-start: 3px solid transparent;
+  color: #f6f4ef;
+  font: 900 14px/1.45 Arial, sans-serif;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background .16s, color .16s, border-color .16s;
+}
+
+.destinations a[data-era="p3"] { --hover-bg: #132d58; --hover-ink: #d8edff; --hover-edge: #68bbff; }
+.destinations a[data-era="p4"] { --hover-bg: #ffda38; --hover-ink: #1b1300; --hover-edge: #fff7bb; }
+.destinations a[data-era="p5"] { --hover-bg: #bd0017; --hover-ink: #fff; --hover-edge: #fff; }
+.destinations a[data-era="mementos"] { --hover-bg: #410814; --hover-ink: #fff0e8; --hover-edge: #ff6842; }
+
+.destinations a:is(:hover, :focus-visible) {
+  background: var(--hover-bg);
+  color: var(--hover-ink);
+  border-inline-start-color: var(--hover-edge);
+}
+
+.vanNav[data-trip="departing"] .trigger::before,
+.vanNav[data-trip="departing"] .trigger::after,
+.vanNav[data-trip="travelling"] .trigger {
+  visibility: hidden;
+}
+
+.vanNav[data-trip="departing"] .vehicle { animation: depart .42s cubic-bezier(.65,.02,1,.55) both; }
+.vanNav[data-trip="arriving"] .vehicle { animation: arrive .34s cubic-bezier(.15,.75,.32,1) both; }
+
+@keyframes frame-jitter {
+  25% { clip-path: polygon(3% 3%, 98% 0, 94% 99%, 1% 93%); }
+  50% { clip-path: polygon(5% 0, 100% 2%, 92% 100%, 0 91%); }
+  75% { clip-path: polygon(5% 2%, 99% 0, 95% 98%, 0 92%); }
+}
+
+@keyframes depart {
+  0% { transform: translateX(0); }
+  25% { transform: translate(-7px, 2px) rotate(-6deg); }
+  65% { opacity: 1; }
+  100% { transform: translateX(110px) skewX(-12deg); opacity: 0; }
+}
+
+@keyframes arrive {
+  0% { opacity: 0; transform: translateX(-28px) skewX(-8deg); }
+  75% { transform: translateX(3px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger::before, .trigger::after,
+  .vanNav[data-trip] .vehicle { animation: none; }
+  .destinations a { transition: none; }
+}

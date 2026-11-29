@@ -1,0 +1,93 @@
+---
+import styles from './VanNav.module.css';
+
+const destinations = [
+  { id: 'Home', label: 'Home', era: 'p3' },
+  { id: 'Skills', label: 'Skills', era: 'p4' },
+  { id: 'Projects', label: 'Projects', era: 'p5' },
+  { id: 'Contacts', label: 'Contact', era: 'mementos' },
+];
+---
+
+<div class={styles.vanNav} data-van-nav>
+  <button type="button" class={styles.trigger} popovertarget="van-destinations" aria-label="Elegir sección">
+    <span class={styles.vehicle} data-van-vehicle>
+      <svg viewBox="0 0 68 42" width="58" height="36" aria-hidden="true">
+        <path fill="#f6f4ef" d="m2 34 8-3 54 1-7 7-31-1-11 2Z"/>
+        <path fill="#101012" stroke="#f6f4ef" stroke-width="2" stroke-linejoin="round"
+          d="M8 28 10 12l6-5 25 1 11 5 6 12 6 3v6H7Z"/>
+        <path fill="#a3dee7" d="m16 12 13 1v10H14l1-9Zm17 1 8 1v9h-8Zm12 2 5 2 4 7-9-1Z"/>
+        <path fill="none" stroke="#f6f4ef" stroke-width="1.2" d="m12 27 34 1m-13-13v15m24-2 4 1"/>
+        <g fill="#111" stroke="#fff" stroke-width="2.5">
+          <circle cx="19" cy="34" r="5.4"/>
+          <circle cx="51" cy="34" r="5.4"/>
+        </g>
+        <g fill="#e60012">
+          <circle cx="19" cy="34" r="1.8"/>
+          <circle cx="51" cy="34" r="1.8"/>
+        </g>
+      </svg>
+    </span>
+  </button>
+
+  <nav class={styles.destinations} id="van-destinations" popover aria-label="Destinos de la furgoneta">
+    {destinations.map(({ id, label, era }) => (
+      <a href={'#' + id} data-era={era}>{label}</a>
+    ))}
+  </nav>
+</div>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-van-nav]');
+  const trigger = nav?.querySelector('button');
+  const menu = nav?.querySelector('nav');
+  const vehicle = nav?.querySelector<HTMLElement>('[data-van-vehicle]');
+
+  if (nav && trigger && menu && vehicle) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    menu.addEventListener('click', async (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+
+      event.preventDefault();
+      menu.hidePopover();
+      if (nav.dataset.trip) return;
+
+      trigger.disabled = true;
+      try {
+        if (!reducedMotion.matches) {
+          nav.dataset.trip = 'departing';
+          await Promise.allSettled(vehicle.getAnimations().map((animation) => animation.finished));
+        }
+
+        nav.dataset.trip = 'travelling';
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        target.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+
+        if (!reducedMotion.matches) {
+          const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+          const deadline = performance.now() + 1600;
+          await new Promise<void>((resolve) => {
+            const check = (now: number) => {
+              const remaining = target.getBoundingClientRect().top - margin;
+              const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+              if (Math.abs(remaining) < 2 || (remaining > 0 && atBottom) || now >= deadline) resolve();
+              else requestAnimationFrame(check);
+            };
+            requestAnimationFrame(check);
+          });
+        }
+
+        target.focus({ preventScroll: true });
+        nav.dataset.trip = 'arriving';
+        await Promise.allSettled(vehicle.getAnimations().map((animation) => animation.finished));
+      } finally {
+        delete nav.dataset.trip;
+        trigger.disabled = false;
+      }
+    });
+  }
+</script>

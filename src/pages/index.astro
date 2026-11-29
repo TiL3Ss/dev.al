@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar/Navbar.astro';
+import VanNav from '../components/VanNav/VanNav.astro';
 import Hero from '../components/Hero/Hero.astro';
 import Tecs from '../components/Tecs/Tecs.astro';
 import Projects from '../components/Projects/Project.astro';
@@ -12,25 +13,26 @@ import TransitP5aMemento from '../components/TransitP5aMemento/TransitP5aMemento
 
 <Layout title="AL.DEV">
   <Navbar variant="p5" />
-  <section id="Home">
+  <section id="Home" tabindex="-1">
     <Hero />
   </section>
   <TransitP3P4 />
-  <section id="Skills" style="margin: 0; padding: 0;">
+  <section id="Skills" tabindex="-1" style="margin: 0; padding: 0;">
   <Tecs />
   </section>
-  <section id="Projects" aria-label="Projects">
+  <section id="Projects" tabindex="-1" aria-label="Projects">
     <TransitP4P5 />
     <Projects />
   </section>
-  <section id="Contacts" aria-label="Contact">
+  <section id="Contacts" tabindex="-1" aria-label="Contact">
     <TransitP5aMemento />
     <Contacts />
   </section>
+  <VanNav />
 </Layout>
 
 <style>
-  #Projects, #Contacts { scroll-margin-top: 48px; }
+  #Home, #Skills, #Projects, #Contacts { scroll-margin-top: 48px; }
   #Projects { --projects-entry: #0d0c10; }
   #Contacts { --contact-entry: #980d1c; }
 </style>
