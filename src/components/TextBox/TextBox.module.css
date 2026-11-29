@@ -301,6 +301,33 @@
    RESPONSIVE
 ════════════════════════════════════════════════ */
 @media (max-width: 640px) {
-  .messageArea { left: 14px; }
-  .textArea     { padding: 12px 36px 18px 22px; }
+  .messageArea { left: 0; margin-inline: 10px; }
+
+  .messageWindow .backgroundWhite,
+  .messageWindow.active .backgroundWhite {
+    inset: 0;
+    clip-path: polygon(4% 0, 100% 1%, 96% 100%, 0 96%);
+    animation: none;
+  }
+
+  .messageWindow .backgroundBlack,
+  .messageWindow.active .backgroundBlack {
+    inset: 3px 5px 4px;
+    width: auto;
+    height: auto;
+    margin: 0;
+    clip-path: polygon(4% 0, 100% 1%, 96% 100%, 0 96%);
+    animation: none;
+  }
+
+  .arrowWhite, .arrowBlack, .nameBadge { display: none; }
+
+  .textArea {
+    margin: 0;
+    padding: 19px clamp(21px, 7vw, 38px) 29px;
+    text-align: center;
+  }
+
+  .text { display: block; transform: none; overflow-wrap: anywhere; }
+  .nextArrow { bottom: 7px; right: 17px; border-width: 8px 6px 0; }
 }

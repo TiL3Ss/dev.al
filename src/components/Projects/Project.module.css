@@ -17,7 +17,6 @@
   overflow:   hidden;
   background: var(--b);
   isolation:  isolate;
-  padding-bottom: 100px;
 }
 
 /* ════════════════════════════════════════
@@ -892,14 +891,11 @@
    BOTTOM BAND
 ════════════════════════════════════════ */
 .bottomBand {
-  position:   absolute;
-  bottom:     0;
-  left:       0;
-  right:      0;
-  height:     12%;
-  z-index:    5;
+  position: relative;
+  height: clamp(64px, 10vw, 180px);
+  margin-top: clamp(44px, 7vw, 108px);
   background: var(--r);
-  clip-path:  polygon(0 35%, 100% 0%, 100% 100%, 0 100%);
+  clip-path: polygon(0 35%, 100% 0%, 100% 100%, 0 100%);
 }
 
 /* ════════════════════════════════════════
@@ -917,19 +913,17 @@
     width:  min(200px, 55vw);
     margin: 0 auto;
   }
-  .dialogShadow,
-  .dialogBody,
-  .dialogBody::before {
-    clip-path: polygon(
-      20px 0%, calc(100% - 10px) 0%, 100% 10px,
-      100% calc(100% - 10px), calc(100% - 10px) 100%,
-      10px 100%, 0% calc(100% - 14px),
-      8px 68%, 2px 54%, 8px 40%, 4px 28%, 12px 14%
-    );
+  .card { gap: 13px; }
+  .dialogSide { min-width: 0; padding-top: 0; gap: 12px; }
+
+  .titleRow {
+    flex-direction: column;
+    margin-inline: 0;
   }
+
   .techTags {
-    flex-basis: 100%;
-    margin-inline-start: 0;
+    justify-content: center;
+    margin: 0;
   }
 
   .headerFuse { margin-top: -40px; }

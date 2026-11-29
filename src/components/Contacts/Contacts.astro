@@ -1,30 +1,6 @@
 ---
 import styles from './Contacts.module.css';
 
-// Jitter determinístico (mismo resultado en cada build/request)
-const seed = (n: number) => {
-  const x = Math.sin(n * 12.9898) * 43758.5453;
-  return x - Math.floor(x);
-};
-
-// Forma de cada burbuja/panel: paralelogramo asimétrico (4 puntos, SIN
-// muescas ni cortes) inclinado y deformado — mismo lenguaje que
-// backgroundWhite/backgroundBlack de TextBox.module.css. Devuelve el
-// clip-path y la rotación por separado: se usan en DOS capas apiladas
-// (borde detrás + relleno encima, levemente más chico) para que el
-// "borde" se vea parejo incluso en las esquinas deformadas — el border
-// normal de CSS no sigue bien un clip-path irregular.
-function bubbleShape(n: number) {
-  const j = (k: number) => seed(n * 5 + k);
-  const tlX = (1 + j(1) * 5).toFixed(1);
-  const trY = (j(2) * 2.5).toFixed(1);
-  const brX = (90 + j(3) * 6).toFixed(1);
-  const blY = (88 + j(4) * 8).toFixed(1);
-  const rotate = ((j(5) - 0.5) * 4).toFixed(2);
-  const clipPath = `polygon(${tlX}% ${trY}%, 100% 0%, ${brX}% 100%, 0% ${blY}%)`;
-  return { clipPath, rotate };
-}
-
 ---
 
 <section class={styles.contacts} id="Contacts">
@@ -79,15 +55,18 @@ function bubbleShape(n: number) {
 
         <form class={styles.chatThread} id="contactForm" novalidate>
         <div class={styles.msgRow} style="--d: 0" data-bubble-bot-template>
-          <span class={styles.msgAvatar}>AL</span>
-          <p class={`${styles.msgBubble} ${styles.msgIncoming}`} style={bubbleShape(1)}>¿Cómo te llamas?</p>
+          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo.svg" alt="" /></span>
+          <div class:list={[styles.msgFrame, styles.msgIncoming]}>
+            <span class={styles.msgTail} aria-hidden="true"></span>
+            <p class={styles.msgBubble}>¿Cómo te llamas?</p>
+          </div>
         </div>
-        <label class={`${styles.msgRow} ${styles.msgRowOut}`} style="--d: 1">
+        <label class={`${styles.msgRow} ${styles.msgRowOut} ${styles.msgFrame} ${styles.msgOutgoing}`} style="--d: 1">
           <input
-            class={`${styles.msgBubble} ${styles.msgOutgoing} ${styles.msgInput}`}
-            style={bubbleShape(2)}
+            class={`${styles.msgBubble} ${styles.msgInput}`}
             type="text"
             id="cf-name"
+            aria-label="Tu nombre"
             name="name"
             autocomplete="name"
             required
@@ -97,15 +76,18 @@ function bubbleShape(n: number) {
         </label>
 
         <div class={styles.msgRow} style="--d: 2">
-          <span class={styles.msgAvatar}>AL</span>
-          <p class={`${styles.msgBubble} ${styles.msgIncoming}`} style={bubbleShape(3)}>¿Cuál es tu correo?</p>
+          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo.svg" alt="" /></span>
+          <div class:list={[styles.msgFrame, styles.msgIncoming]}>
+            <span class={styles.msgTail} aria-hidden="true"></span>
+            <p class={styles.msgBubble}>¿Cuál es tu correo?</p>
+          </div>
         </div>
-        <label class={`${styles.msgRow} ${styles.msgRowOut}`} style="--d: 3">
+        <label class={`${styles.msgRow} ${styles.msgRowOut} ${styles.msgFrame} ${styles.msgOutgoing}`} style="--d: 3">
           <input
-            class={`${styles.msgBubble} ${styles.msgOutgoing} ${styles.msgInput}`}
-            style={bubbleShape(4)}
+            class={`${styles.msgBubble} ${styles.msgInput}`}
             type="email"
             id="cf-email"
+            aria-label="Tu correo"
             name="email"
             autocomplete="email"
             required
@@ -115,14 +97,17 @@ function bubbleShape(n: number) {
         </label>
 
         <div class={styles.msgRow} style="--d: 4">
-          <span class={styles.msgAvatar}>AL</span>
-          <p class={`${styles.msgBubble} ${styles.msgIncoming}`} style={bubbleShape(5)}>Cuéntame en qué puedo ayudarte</p>
+          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo.svg" alt="" /></span>
+          <div class:list={[styles.msgFrame, styles.msgIncoming]}>
+            <span class={styles.msgTail} aria-hidden="true"></span>
+            <p class={styles.msgBubble}>Cuéntame en qué puedo ayudarte</p>
+          </div>
         </div>
-        <label class={`${styles.msgRow} ${styles.msgRowOut}`} style="--d: 5">
+        <label class={`${styles.msgRow} ${styles.msgRowOut} ${styles.msgFrame} ${styles.msgOutgoing}`} style="--d: 5">
           <textarea
-            class={`${styles.msgBubble} ${styles.msgOutgoing} ${styles.msgInput} ${styles.msgTextarea}`}
-            style={bubbleShape(6)}
+            class={`${styles.msgBubble} ${styles.msgInput} ${styles.msgTextarea}`}
             id="cf-message"
+            aria-label="Tu mensaje"
             name="message"
             required
             maxlength="5000"

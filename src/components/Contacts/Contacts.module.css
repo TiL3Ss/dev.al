@@ -265,121 +265,123 @@
 }
 
 .msgRow {
-  display:     flex;
-  align-items: flex-end;
-  gap:         10px;
-  max-width:   88%;
-  opacity:     0;
-  animation:   bubbleIn 0.4s ease-out forwards;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 94%;
+  opacity: 0;
+  animation: bubbleIn 0.4s ease-out forwards;
   animation-delay: calc(var(--d, 0) * 0.35s);
 }
+
 .msgRowOut {
   align-self: flex-end;
-  flex-direction: row-reverse;
+  width: min(84%, 285px);
 }
+
 @keyframes bubbleIn {
   from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0);   }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .msgAvatar {
-  width:      36px;
-  height:     36px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
   background: var(--b);
-  color:      var(--w);
-  border:     3px solid var(--w);
+  border: 3px solid var(--w);
   box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
-  transform:  rotate(-3deg);
-  display:    flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Arial Black','Arial',sans-serif;
-  font-size:  11px;
-  font-weight: 900;
-  flex-shrink: 0;
+  transform: rotate(-3deg);
 }
 
-/* Burbuja base — esquinas anguladas tipo cómic (sin bordes redondeados) */
-.msgBubble {
-  margin:      0;
-  font-family: 'Arial','Helvetica',sans-serif;
-  font-size:   13px;
-  font-weight: 700;
-  line-height: 1.4;
-  padding:     14px 22px 18px 18px;
-  box-sizing:  border-box;
-  overflow-wrap: break-word;
-  word-break:  break-word;
-  hyphens:     auto;
+.msgAvatar img {
+  display: block;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
 }
 
-/* Entrante: blanca con borde negro, corte en la esquina inferior izq. */
+.msgFrame {
+  --bubble-shape: polygon(5% 0, 100% 2%, 94% 100%, 0 92%);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.msgFrame::before,
+.msgFrame::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  clip-path: var(--bubble-shape);
+}
+
+.msgFrame::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--bubble-border);
+}
+
+.msgFrame::after {
+  inset: 2px;
+  z-index: -1;
+  background: var(--bubble-fill);
+}
+
 .msgIncoming {
-  --msgBorder: var(--b);
-  background:  var(--w);
-  color:       var(--b);
-  filter:
-    drop-shadow(3px 0 0 var(--msgBorder))
-    drop-shadow(-3px 0 0 var(--msgBorder))
-    drop-shadow(0 3px 0 var(--msgBorder))
-    drop-shadow(0 -3px 0 var(--msgBorder))
-    drop-shadow(2.1px 2.1px 0 var(--msgBorder))
-    drop-shadow(-2.1px 2.1px 0 var(--msgBorder))
-    drop-shadow(2.1px -2.1px 0 var(--msgBorder))
-    drop-shadow(-2.1px -2.1px 0 var(--msgBorder))
-    drop-shadow(4px 4px 0 rgba(0,0,0,0.45));
+  --bubble-border: var(--b);
+  --bubble-fill: var(--w);
+  color: var(--b);
 }
 
-/* Saliente (lo que escribes): negra con borde blanco, corte inferior der. */
+.msgTail {
+  position: absolute;
+  top: 12px;
+  left: -12px;
+  width: 21px;
+  height: 22px;
+  background: var(--b);
+  clip-path: polygon(0 23%, 46% 35%, 51% 8%, 100% 39%, 98% 76%, 54% 69%, 45% 100%);
+}
+.msgTail::after {
+  content: '';
+  position: absolute;
+  inset: 2px 0 2px 3px;
+  background: var(--w);
+  clip-path: inherit;
+}
+
 .msgOutgoing {
-  --msgBorder: var(--w);
-  background:  var(--b);
-  color:       var(--w);
-  filter:
-    drop-shadow(3px 0 0 var(--msgBorder))
-    drop-shadow(-3px 0 0 var(--msgBorder))
-    drop-shadow(0 3px 0 var(--msgBorder))
-    drop-shadow(0 -3px 0 var(--msgBorder))
-    drop-shadow(2.1px 2.1px 0 var(--msgBorder))
-    drop-shadow(-2.1px 2.1px 0 var(--msgBorder))
-    drop-shadow(2.1px -2.1px 0 var(--msgBorder))
-    drop-shadow(-2.1px -2.1px 0 var(--msgBorder))
-    drop-shadow(4px 4px 0 rgba(0,0,0,0.45));
+  --bubble-shape: polygon(0 2%, 95% 0, 100% 92%, 6% 100%);
+  --bubble-border: var(--w);
+  --bubble-fill: var(--b);
+  color: var(--w);
+}
+.msgOutgoing:focus-within { --bubble-border: var(--y); }
+
+.msgBubble {
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px 20px 17px;
+  font: 700 13px/1.4 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
 }
 
 .msgInput {
-  width:       100%;
-  outline:     none;
-  resize:      none;
-  font-family: inherit;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  resize: none;
 }
-.msgInput::placeholder { color: rgba(255,255,255,0.5); }
-.msgOutgoing.msgInput:focus { --msgBorder: var(--y); }
-.msgTextarea { min-height: 64px; }
-
-/* Recuadros de texto (los que se escriben): un solo anillo blanco
-   cerrado (8 direcciones, igual receta que .msgIncoming/.msgOutgoing,
-   que ya viene sin huecos) + sombra suave. Se probó con un segundo
-   anillo negro más grande (16 direcciones por anillo, 33 drop-shadow
-   en total) pero eso volvía carísimo el repintado — en navegadores
-   como Brave llegaba a colgar la pestaña al hacer scroll. Un solo
-   anillo alcanza para que se note sólido y sin dejar de ser legible. */
-.msgOutgoing.msgInput {
-  filter:
-    drop-shadow(3px 0 0 var(--w)) drop-shadow(-3px 0 0 var(--w))
-    drop-shadow(0 3px 0 var(--w)) drop-shadow(0 -3px 0 var(--w))
-    drop-shadow(2.1px 2.1px 0 var(--w)) drop-shadow(-2.1px 2.1px 0 var(--w))
-    drop-shadow(2.1px -2.1px 0 var(--w)) drop-shadow(-2.1px -2.1px 0 var(--w))
-    drop-shadow(5px 5px 0 rgba(0,0,0,0.5));
-}
-.msgOutgoing.msgInput:focus {
-  filter:
-    drop-shadow(3px 0 0 var(--y)) drop-shadow(-3px 0 0 var(--y))
-    drop-shadow(0 3px 0 var(--y)) drop-shadow(0 -3px 0 var(--y))
-    drop-shadow(2.1px 2.1px 0 var(--y)) drop-shadow(-2.1px 2.1px 0 var(--y))
-    drop-shadow(2.1px -2.1px 0 var(--y)) drop-shadow(-2.1px -2.1px 0 var(--y))
-    drop-shadow(5px 5px 0 rgba(0,0,0,0.5));
-}
+.msgInput::placeholder { color: #ccc; opacity: 1; }
+.msgTextarea { min-height: 80px; }
 
 .statusLine {
   margin:      2px 0 0;
@@ -416,7 +418,7 @@
   font-family: 'Arial','Helvetica',sans-serif;
   font-size:   11px;
   font-weight: 700;
-  color:       rgba(0,0,0,0.55);
+  color:       #e2d7d5;
   white-space: nowrap;
   overflow:    hidden;
   text-overflow: ellipsis;
@@ -469,6 +471,13 @@
    RESPONSIVE
 ════════════════════════════════════════ */
 @media (max-width: 640px) {
-  .frameRed { padding: 18px 12px; }
-  .phoneScreen { padding: 26px 10px 14px; }
+  .panelWrap { padding-inline: 22px; }
+  .phoneFrame { transform: none; }
+  .frameBlack { inset: -12px; }
+  .frameWhite { inset: -6px; }
+  .frameRed { padding: 18px 9px; }
+  .phoneScreen { padding: 28px 9px 14px; }
+  .chatThread { gap: 12px; }
+  .msgBubble { padding-inline: 16px; text-align: center; }
+  .msgInput { font-size: 16px; }
 }
