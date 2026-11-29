@@ -5,11 +5,19 @@ import styles from './Contacts.module.css';
 
 <section class={styles.contacts}>
 
-  <!-- ══ FONDO — por ahora, solo un rojo que se vuelve más opaco hacia
-       el centro (vértice), sin el dibujo de la torre/ciudad todavía ══ -->
   <div class={styles.bg} aria-hidden="true">
-    <div class={styles.vignette}></div>
-    <div class={styles.scanlines}></div>
+    <svg class={styles.fractures} viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <g stroke="#240407" stroke-width="9" stroke-linejoin="bevel">
+        <path d="M-15 313 134 345 192 312 284 408 350 391 470 520 724 651 942 550 1064 421 1173 429 1294 315 1460 325"/>
+        <path d="m-10 727 202-46 67 32 177-55 93 21 194-27 159 40 102-34 129 45 347-30"/>
+        <path d="m134 345 44 67-19 62 79 65-7 87 28 87m805-292 22 81-58 78 43 56 42 67"/>
+      </g>
+      <g stroke="currentColor" stroke-linejoin="bevel">
+        <path stroke-width="3" d="M-15 308 134 339 194 307 286 403 353 386 472 514 724 647 938 546 1061 416 1171 424 1292 310 1460 321"/>
+        <path stroke-width="4" d="m-10 724 202-46 67 31 177-55 93 21 194-27 159 40 102-34 129 45 347-30"/>
+        <path stroke-width="2" d="m134 339 49 72-19 62 79 65-7 87 23 84m802-293 29 85-58 78 44 55 37 65M286 403l12 52-18 37 42 69-10 26m859-163-29 45 27 64-36 46 11 36"/>
+      </g>
+    </svg>
   </div>
 
   <!-- ══ TELÉFONO — panel rojo con capas blanca/negra detrás (más grande, ══
@@ -40,7 +48,7 @@ import styles from './Contacts.module.css';
 
         <form class={styles.chatThread} id="contactForm" novalidate>
         <div class={styles.msgRow} style="--d: 0" data-bubble-bot-template>
-          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo.svg" alt="" /></span>
+          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo_b.png" alt="" /></span>
           <div class:list={[styles.msgFrame, styles.msgIncoming]}>
             <span class={styles.msgTail} aria-hidden="true"></span>
             <p class={styles.msgBubble}>¿Cómo te llamas?</p>
@@ -61,7 +69,7 @@ import styles from './Contacts.module.css';
         </label>
 
         <div class={styles.msgRow} style="--d: 2">
-          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo.svg" alt="" /></span>
+          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo_b.png" alt="" /></span>
           <div class:list={[styles.msgFrame, styles.msgIncoming]}>
             <span class={styles.msgTail} aria-hidden="true"></span>
             <p class={styles.msgBubble}>¿Cuál es tu correo?</p>
@@ -82,7 +90,7 @@ import styles from './Contacts.module.css';
         </label>
 
         <div class={styles.msgRow} style="--d: 4">
-          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo.svg" alt="" /></span>
+          <span class={styles.msgAvatar} aria-hidden="true"><img src="/IMG/logo_b.png" alt="" /></span>
           <div class:list={[styles.msgFrame, styles.msgIncoming]}>
             <span class={styles.msgTail} aria-hidden="true"></span>
             <p class={styles.msgBubble}>Cuéntame en qué puedo ayudarte</p>

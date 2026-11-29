@@ -14,7 +14,7 @@
   width:      100%;
   min-height: 100vh;
   overflow:   hidden;
-  background: var(--b);
+  background: var(--projects-entry);
   isolation:  isolate;
 }
 
@@ -29,6 +29,7 @@
   inset:    0;
   z-index:  0;
   pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 clamp(40px, 7vw, 110px));
 }
 
 /* Contenedor del SVG ciudad — ocupa todo el fondo */

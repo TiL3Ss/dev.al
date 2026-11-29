@@ -14,47 +14,33 @@
   width:      100%;
   min-height: 100vh;
   overflow:   hidden;
-  background: var(--b);
+  background: var(--contact-entry);
   isolation:  isolate;
   padding-bottom: 100px;
 }
 
-/* ════════════════════════════════════════
-   FONDO — por ahora, simplificado: solo un
-   rojo que se va haciendo más opaco/sólido
-   hacia el centro (el vértice, abajo), con
-   viñeta, scanlines y glitch bits encima.
-   El dibujo de la torre/ciudad se retoma
-   después.
-════════════════════════════════════════ */
+/* Grietas y anillos convergen detrás del comunicador. */
 .bg {
   position: absolute;
-  inset:    0;
-  z-index:  0;
+  inset: 0;
+  z-index: 0;
   pointer-events: none;
-  background: radial-gradient(
-    120% 85% at 50% 88%,
-    #b30000 0%,
-    #7a0000 32%,
-    #380000 60%,
-    #0d0202 85%,
-    #000000 100%
-  );
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--contact-entry) 0%, transparent 22%),
+    repeating-radial-gradient(ellipse 80% 78% at 50% 72%, transparent 0 15%, #29040770 15.2% 15.5%, transparent 15.8% 23%),
+    repeating-conic-gradient(from 11deg at 50% 72%, transparent 0deg 37deg, #1c020570 38deg 39deg, transparent 40deg 58deg),
+    radial-gradient(ellipse 76% 72% at 50% 72%, #ff573d 0%, #d51b29 42%, #850d18 78%, #39060c 100%);
 }
 
-.vignette {
-  position:   absolute;
-  inset:      0;
-  background: radial-gradient(ellipse 75% 65% at 50% 45%, transparent 40%, rgba(0,0,0,0.82) 100%);
-}
-
-.scanlines {
+.fractures {
   position: absolute;
-  inset:    0;
-  background: repeating-linear-gradient(
-    to bottom, transparent 0px, transparent 3px,
-    rgba(0,0,0,0.18) 3px, rgba(0,0,0,0.18) 4px
-  );
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #ff693e;
+  opacity: .76;
+  mask-image: linear-gradient(transparent 3%, #000 27%, #000 88%, transparent 100%);
 }
 
 /* ════════════════════════════════════════

@@ -1,4 +1,4 @@
-/* El rojo de Projects enlaza con el fondo oscuro de Contact. */
+/* El rojo de Projects enlaza con el fondo de Contact. */
 .transit {
   position:    relative;
   z-index:     1;
@@ -7,7 +7,7 @@
   margin-top:  -1px;
   overflow:    hidden;
   isolation:   isolate;
-  background:  linear-gradient(180deg, #dc0000 78%, #0d0202 100%);
+  background:  linear-gradient(180deg, #dc0000 15%, var(--contact-entry) 90%);
 }
 
 /* ── Franja negro/blanco en el medio — recorrido más largo e
@@ -32,7 +32,7 @@
   inset:      0;
   z-index:    4;
   background: #111111;
-  clip-path:  polygon(0 32%, 100% 20%, 100% 71%, 0 94%);
+  clip-path:  polygon(0 32%, 100% 20%, 100% 70%, 0 83%);
 }
 
 /* ── Partículas cayendo (no flotando hacia arriba, como en P4→P5) ── */
@@ -94,12 +94,13 @@
   transform:   rotate(var(--angle));
   background:  #111111;
   color:       #ffffff;
+  border:      2px solid #111;
+  box-shadow:  2px 3px 0 #000a;
   padding:     2px clamp(3px, 1vw, 9px) 4px;
 }
-.letter:nth-child(odd)  { background: #111111; color: #ffffff; }
+.letter:nth-child(odd)  { background: #111111; color: #ffffff; border-color: #fff; }
 .letter:nth-child(even) { background: #ffffff; color: #111111; }
-.letter:nth-child(4),
-.letter:nth-child(9) {
+.letter:nth-child(4) {
   background: #dc0000;
   color:      #ffffff;
 }

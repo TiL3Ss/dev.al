@@ -34,20 +34,8 @@
   position:   absolute;
   inset:      0;
   z-index:    4;
-  background: #111111;
+  background: var(--projects-entry);
   clip-path:  polygon(0 78%, 100% 58%, 100% 100%, 0 100%);
-}
-
-/* ── Banda roja P5 ── */
-.redBand {
-  position:   absolute;
-  bottom:     0;
-  left:       0;
-  right:      0;
-  height:     23%;
-  z-index:    5;
-  background: linear-gradient(180deg, #dc0000 15%, #111111 100%);
-  clip-path:  polygon(0 30%, 100% 0%, 100% 100%, 0 100%);
 }
 
 /* ── Partículas cuadradas rojas ── */
