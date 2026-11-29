@@ -3,12 +3,9 @@ import styles from './Tecs.module.css';
 import Arcoiris from '../arcoiris/arcoiris.astro';
 import { Flame, Clover, Crown, ChessKing } from 'lucide-astro';
 import Vortex from '../Vortex/Vortex.astro';
-import { getSkills, groupSkillsByCategory } from '../../lib/skills';
+import { getPublicSkills, groupSkillsByCategory } from '../../lib/skills';
 
-// El roman/arcana/subtitle/Icon/number/hp de cada arcana es fijo
-// (decorativo, no vive en la base). Las tecnologías (`techs`) vienen
-// únicamente de Turso — sin datos hardcodeados de respaldo — así que
-// arrancan vacías y se llenan más abajo con getSkills().
+// Los arcanos son fijos y las habilidades se cargan desde el catálogo.
 const arcanas = [
   {
     roman:    'I',
@@ -52,14 +49,14 @@ const arcanas = [
 // /sysadmin); el roman/arcana/Icon/hp de arriba queda fijo, se pisa
 // el array `techs` de cada categoría con lo que haya en la base.
 try {
-  const dbSkills = await getSkills();
+  const dbSkills = await getPublicSkills();
   const grouped = groupSkillsByCategory(dbSkills);
   for (const arc of arcanas) {
     const match = grouped.find((g) => g.subtitle === arc.subtitle);
     if (match) arc.techs = match.techs;
   }
 } catch (err) {
-  console.error('[Tecs] No se pudo leer skills de Turso:', err);
+  console.error('[Tecs] No se pudo leer habilidades:', err);
 }
 ---
 

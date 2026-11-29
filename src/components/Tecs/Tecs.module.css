@@ -1260,19 +1260,35 @@
 
 @media (max-width: 500px) {
   .cards-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap:     12px;
+    grid-template-columns: minmax(0, 285px);
+    justify-content: center;
+    gap: 18px;
     padding: 12px;
   }
+
+  .flip-card { min-height: 340px; }
+  .poke-name { font-size: 13px; letter-spacing: 1px; }
+  .poke-type { font-size: 8px; letter-spacing: 1px; }
+  .poke-moves { padding: 8px 10px; gap: 5px; }
+  .poke-move-row { padding: 6px; }
+  .poke-move-name {
+    min-width: 0;
+    font-size: 12px;
+    letter-spacing: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .rank-pip { width: 4px; }
+
   .tecs-title {
-    font-size:      24px;
-    letter-spacing: 6px;
+    font-size: 24px;
+    letter-spacing: 4px;
   }
   .tv-cabinet {
-    padding:       14px 14px 0 14px;
+    padding: 14px 10px 0;
     border-radius: 18px 18px 14px 14px;
   }
-  .tv-bezel  { padding: 8px; }
-  .tv-legs   { padding: 0 8%; }
-  .antenna-wrap { height: 70px; }
+  .tv-bezel { padding: 8px; }
+  .tv-legs { padding: 0 8%; }
+  .tv-antenna-wrap { height: 70px; }
 }

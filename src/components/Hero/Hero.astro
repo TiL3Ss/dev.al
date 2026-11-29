@@ -8,7 +8,7 @@ const role  = "BACKEND DEVELOPER";
 const navItems = [
   { label: "HOME",    href:"#Home" ,Icon: Home,        inverted: false, width: 130, height: 116, viewBox: "0 0 130 116", points: "65,6 124,110 6,110" },
   { label: "SKILLS",   href:"#Skills" ,Icon: Code2,       inverted: true,  width: 110, height: 98,  viewBox: "0 0 110 98",  points: "6,6 104,6 55,92"    },
-  { label: "PROYECTS", href:"#Projects" ,Icon: FolderGit2,  inverted: false, width: 140, height: 124, viewBox: "0 0 140 124", points: "70,6 134,118 6,118"  },
+  { label: "PROJECTS", href:"#Projects" ,Icon: FolderGit2,  inverted: false, width: 140, height: 124, viewBox: "0 0 140 124", points: "70,6 134,118 6,118"  },
   { label: "CONTACT",  href:"#Contacts" ,Icon: Mail,        inverted: true,  width: 110, height: 98,  viewBox: "0 0 110 98",  points: "6,6 104,6 55,92"    },
 ];
 
@@ -162,14 +162,14 @@ const flankRight = [
     <h1 class={styles['hero-name']}>{title}</h1>
     <p class={styles['hero-name-sub']}>{role}</p>
 
-    <nav class={styles['tri-nav']} role="navigation" aria-label="Navegación principal">
+    <nav class={styles['tri-nav']} aria-label="Navegación principal">
       {navItems.map((item) => (
         <a
           class:list={[styles['tri-item'], item.inverted && styles.inv]}
-          role="button" tabindex="0" aria-label={item.label}
+          aria-label={item.label}
           href={item.href}
         >
-          <svg class={styles['tri-svg']} width={item.width} height={item.height} viewBox={item.viewBox}>
+          <svg aria-hidden="true" class={styles['tri-svg']} width={item.width} height={item.height} viewBox={item.viewBox}>
             <polygon points={item.points}></polygon>
           </svg>
           <div class={styles['tri-content']}>

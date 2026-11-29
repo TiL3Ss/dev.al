@@ -35,6 +35,18 @@ export async function getSkills(): Promise<Skill[]> {
   return result.rows.map((r) => rowToSkill(r as unknown as SkillRow));
 }
 
+/** Obtiene el catálogo de solo lectura cuando el preview no tiene Turso. */
+export async function getPublicSkills(): Promise<Skill[]> {
+  if (process.env.VERCEL_ENV !== 'preview' || import.meta.env.TURSO_DATABASE_URL) {
+    return getSkills();
+  }
+
+  const response = await fetch('https://aldev.cl/api/skills', { signal: AbortSignal.timeout(3000) });
+  if (!response.ok) throw new Error('No se pudo consultar el catálogo público de habilidades.');
+  const { skills }: { skills: Skill[] } = await response.json();
+  return skills;
+}
+
 /** Agrupa los skills por categoría, en el mismo formato que usa Tecs.astro. */
 export function groupSkillsByCategory(skills: Skill[]): { subtitle: string; techs: { name: string; rank: number }[] }[] {
   const map = new Map<string, { name: string; rank: number }[]>();

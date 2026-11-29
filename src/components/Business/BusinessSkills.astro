@@ -1,10 +1,8 @@
 ---
 import styles from './Business.module.css';
-import { getSkills, groupSkillsByCategory } from '../../lib/skills';
+import { getPublicSkills, groupSkillsByCategory } from '../../lib/skills';
 
-// Categorías fijas (decorativas: subtitle en español + dbKey para
-// buscar en la base). Las tecnologías (`techs`) vienen únicamente de
-// Turso — sin datos hardcodeados de respaldo.
+// Las categorías usan las mismas claves del catálogo interactivo.
 const categories = [
   { subtitle: 'FRONTEND',        dbKey: 'FRONTEND',  techs: [] as { name: string; rank: number }[] },
   { subtitle: 'BACKEND',         dbKey: 'BACKEND',   techs: [] as { name: string; rank: number }[] },
@@ -15,14 +13,14 @@ const categories = [
 // Llena cada categoría con los datos reales de Turso (editables desde
 // /sysadmin).
 try {
-  const dbSkills = await getSkills();
+  const dbSkills = await getPublicSkills();
   const grouped = groupSkillsByCategory(dbSkills);
   for (const cat of categories) {
     const match = grouped.find((g) => g.subtitle === cat.dbKey);
     if (match) cat.techs = match.techs;
   }
 } catch (err) {
-  console.error('[BusinessSkills] No se pudo leer skills de Turso:', err);
+  console.error('[BusinessSkills] No se pudo leer habilidades:', err);
 }
 
 const bar = (rank: number) => '█'.repeat(rank) + '░'.repeat(10 - rank);
