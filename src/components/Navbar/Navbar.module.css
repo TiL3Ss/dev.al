@@ -421,6 +421,11 @@
 
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
   .navbar:not(.business) .links { display: none; }
+
+  .navbar:not(.business)[data-era="p5"]::before {
+    background-position: 12% bottom;
+    mask-image: linear-gradient(90deg, transparent, #000 13% 43%, transparent 65%);
+  }
 }
 
 @media (max-width: 640px) {

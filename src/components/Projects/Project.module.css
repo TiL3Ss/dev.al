@@ -807,4 +807,14 @@
   .card[data-motion-visible] .titleActions {
     animation: titleBob 3.5s ease-in-out infinite !important;
   }
+
+  .card[data-motion-visible] [data-project-dialog] {
+    animation: dialogSway 4.2s ease-in-out infinite !important;
+  }
+}
+
+@keyframes dialogSway {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-2px) rotate(-.32deg); }
+  70% { transform: translateY(1px) rotate(.18deg); }
 }

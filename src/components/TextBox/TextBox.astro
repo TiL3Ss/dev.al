@@ -10,7 +10,7 @@ interface Props {
 const { speaker, text, active = true } = Astro.props;
 ---
 
-<div class:list={[styles.messageWindow, { [styles.active]: active }]}>
+<div class:list={[styles.messageWindow, { [styles.active]: active }]} data-project-dialog>
   <div class={styles.messageArea}>
     <div class={styles.content}>
 
