@@ -10,9 +10,9 @@
 
 :root {
   /* paleta vintage / máquina de escribir (variante business, fija) */
-  --nb-paper:  #efe4c8;
-  --nb-ink:    #2b2420;
-  --nb-ribbon: #7a2a1d;
+  --nb-paper:  #f7f2e9;
+  --nb-ink:    #292723;
+  --nb-ribbon: #96352f;
 }
 
 .navbar {
@@ -384,13 +384,13 @@
 /* ══════════════ VARIANTE BUSINESS (typewriter vintage, tema fijo) ══════════════ */
 .navbar.business {
   background:     var(--nb-paper);
-  border-bottom:  3px double var(--nb-ink);
+  border-bottom:  1px solid #d9ccbc;
   box-shadow:     none;
-  font-family:    'Courier Prime', 'Courier New', monospace;
+  font-family:    system-ui, sans-serif;
 }
 
 .navbar.business .brand {
-  font-family:    'Special Elite', 'Courier New', monospace;
+  font-family:    system-ui, sans-serif;
   color:          var(--nb-ink);
   font-size:      12px;
   letter-spacing: 0.5px;
@@ -402,7 +402,7 @@
   font-weight:    700;
   font-size:      11px;
   letter-spacing: 0.5px;
-  opacity:        0.8;
+  opacity:        0.85;
 }
 .navbar.business .link::after { background: var(--nb-ribbon); }
 .navbar.business .link:hover { color: var(--nb-ribbon); opacity: 1; }
@@ -410,7 +410,7 @@
 .navbar.business .toggle {
   background:     var(--nb-ink);
   color:          var(--nb-paper);
-  font-family:    'Special Elite', 'Courier New', monospace;
+  font-family:    system-ui, sans-serif;
   border:         1px solid var(--nb-ink);
 }
 .navbar.business .toggle:hover {
@@ -424,6 +424,21 @@
   .navbar { grid-template-columns: auto 1fr; }
   .brand { grid-column: 1; justify-content: flex-start; }
   .toggle { grid-column: 2; }
+
+  .navbar.business {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 44px 36px;
+    height: 80px;
+  }
+  .navbar.business .brand { grid-row: 1; }
+  .navbar.business .toggle { grid-row: 1; }
+  .navbar.business .links {
+    grid-area: 2 / 1 / 3 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 2px;
+  }
+  .navbar.business .link { padding: 7px 5px; }
 
   .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

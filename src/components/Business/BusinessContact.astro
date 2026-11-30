@@ -4,13 +4,12 @@ import styles from './Business.module.css';
 
 <section id="Contacts" class={styles.contact}>
   <h2 class={styles.sectionTitle}>Contacto</h2>
-  <p class={styles.sectionSub}>— escribime una carta —</p>
+  <p class={styles.sectionSub}>Cuéntame sobre tu proyecto o envíame una consulta.</p>
 
   <div class={styles.letterWrap}>
     <form class={styles.letter} id="bizContactForm" novalidate>
-      <p class={styles.letterLine}>Para: <span class={styles.letterFixed}>Alvaro</span></p>
-      <p class={styles.letterLine}>
-        De:
+      <label class={styles.letterLine}>
+        Nombre
         <input
           class={styles.letterInput}
           type="text"
@@ -21,9 +20,9 @@ import styles from './Business.module.css';
           maxlength="200"
           placeholder="tu nombre"
         />
-      </p>
-      <p class={styles.letterLine}>
-        Correo de respuesta:
+      </label>
+      <label class={styles.letterLine}>
+        Correo
         <input
           class={styles.letterInput}
           type="email"
@@ -34,8 +33,8 @@ import styles from './Business.module.css';
           maxlength="200"
           placeholder="tucorreo@ejemplo.com"
         />
-      </p>
-      <label class={styles.letterBodyLabel} for="bcf-message">Mensaje:</label>
+      </label>
+      <label class={styles.letterBodyLabel} for="bcf-message">Mensaje</label>
       <textarea
         class={styles.letterBody}
         id="bcf-message"
@@ -53,6 +52,7 @@ import styles from './Business.module.css';
         <span data-state="sending" hidden>Enviando…</span>
       </button>
     </form>
+    <img class={styles.bonsai} src="/IMG/negocios-bonsai.svg" alt="" width="360" height="336" loading="lazy" />
   </div>
 </section>
 

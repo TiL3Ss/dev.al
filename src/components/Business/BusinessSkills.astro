@@ -23,12 +23,11 @@ try {
   console.error('[BusinessSkills] No se pudo leer habilidades:', err);
 }
 
-const bar = (rank: number) => '█'.repeat(rank) + '░'.repeat(10 - rank);
 ---
 
 <section id="Skills" class={styles.skills}>
   <h2 class={styles.sectionTitle}>Habilidades técnicas</h2>
-  <p class={styles.sectionSub}>— catalogadas por área —</p>
+  <p class={styles.sectionSub}>Tecnologías por área</p>
 
   <div class={styles.skillsGrid}>
     {categories.map((cat) => (
@@ -38,7 +37,7 @@ const bar = (rank: number) => '█'.repeat(rank) + '░'.repeat(10 - rank);
           {cat.techs.map((t) => (
             <li class={styles.skillRow}>
               <span class={styles.skillName}>{t.name}</span>
-              <span class={styles.skillBar} aria-hidden="true">{bar(t.rank)}</span>
+              <meter class={styles.skillBar} min="0" max="10" value={t.rank} aria-hidden="true"></meter>
               <span class={styles.skillRank}>{t.rank}/10</span>
             </li>
           ))}

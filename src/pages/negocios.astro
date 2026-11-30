@@ -1,4 +1,5 @@
 ---
+import styles from '../components/Business/Business.module.css';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar/Navbar.astro';
 import BusinessHero from '../components/Business/BusinessHero.astro';
@@ -8,9 +9,13 @@ import BusinessContact from '../components/Business/BusinessContact.astro';
 ---
 
 <Layout title="Alvaro — Backend Developer">
-  <Navbar variant="business" />
-  <BusinessHero />
-  <BusinessSkills />
-  <BusinessProjects />
-  <BusinessContact />
+  <div class={styles.portfolio}>
+    <Navbar variant="business" />
+    <main>
+      <BusinessHero />
+      <BusinessSkills />
+      <BusinessProjects />
+      <BusinessContact />
+    </main>
+  </div>
 </Layout>
