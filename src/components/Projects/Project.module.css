@@ -1,9 +1,18 @@
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('/fonts/archivo-black/archivo-black-latin.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ═══════════════════════════════════════════════════════
    PROJECTS  ·  Persona 5 Royal  ·  CH·05
    Paleta: #111111  #ffffff  #dc0000  #f5c400
 ═══════════════════════════════════════════════════════ */
 
 .projects {
+  --project-display: "Archivo Black", Arial, sans-serif;
   --r:  #dc0000;
   --b:  #111111;
   --w:  #ffffff;
@@ -32,18 +41,11 @@
   mask-image: linear-gradient(transparent, #000 clamp(40px, 7vw, 110px));
 }
 
-/* Contenedor del SVG ciudad — ocupa todo el fondo */
-.cityBg {
-  position: absolute;
-  inset:    0;
-  overflow: hidden;
-}
+/* El SVG detallado de la ciudad se carga en escritorio. */
+.cityBg { position: absolute; inset: 0; }
 
-/* El SVG de ciudad se inserta desde JS/astro como elemento hijo */
-.cityBg svg {
-  width:  100%;
-  height: 100%;
-  display: block;
+@media (min-width: 861px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cityBg { background: url('/IMG/projects-city.svg') center / cover no-repeat; }
 }
 
 /* Overlay oscuro encima de la ciudad para que el contenido sea legible */
@@ -173,9 +175,6 @@
   gap:         clamp(20px, 3vw, 40px);
   align-items: start;
   position:    relative;
-  opacity:     0;
-  animation:   cardIn 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
-  animation-delay: calc(var(--idx) * 0.18s + 0.2s);
 }
 
 /* alterna dirección */
@@ -184,11 +183,6 @@
 }
 .card[style*="--alt: 1"] .starSide  { order: 2; }
 .card[style*="--alt: 1"] .dialogSide { order: 1; }
-
-@keyframes cardIn {
-  from { opacity:0; transform:translateY(28px) skewX(-2deg); }
-  to   { opacity:1; transform:translateY(0)    skewX(0deg);  }
-}
 
 /* número de proyecto — badge lateral */
 .cardIndex {
@@ -203,7 +197,7 @@
 .card[style*="--alt: 1"] .cardIndex { left: auto; right: 0; flex-direction: row-reverse; }
 
 .cardIndexNum {
-  font-family: 'Arial Black','Arial',sans-serif;
+  font-family: var(--project-display);
   font-size:   clamp(32px, 4vw, 52px);
   font-weight: 900;
   color:       var(--r);
@@ -354,7 +348,7 @@
 
 .starLabel {
   fill:        var(--w);
-  font-family: 'Arial Black','Arial',sans-serif;
+  font-family: var(--project-display);
   font-size:   7.5px;
   font-weight: 900;
   letter-spacing: 0.4px;
@@ -535,7 +529,7 @@
 
 .titleMain {
   display:      block;
-  font-family:  'Arial Black','Arial',sans-serif;
+  font-family:  var(--project-display);
   font-size:    clamp(14px, 2.2vw, 22px);
   font-weight:  900;
   color:        var(--w);
@@ -673,7 +667,7 @@
   to   { transform:rotate(360deg); }
 }
 .speakerName {
-  font-family:   'Arial Black','Arial',sans-serif;
+  font-family:   var(--project-display);
   font-size:     10px;
   font-weight:   900;
   color:         var(--r);
@@ -802,4 +796,25 @@
     margin: 0;
   }
 
+}
+@media (max-width: 860px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .bg { mask-image: none; }
+  .cityBg, .cityOverlay, .cityVignette, .bgParticle, .speedLines { display: none; }
+  .projects *, .projects *::before, .projects *::after { animation: none !important; }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference), (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .card[data-motion-visible] .titleActions {
+    animation: titleBob 3.5s ease-in-out infinite !important;
+  }
+
+  .card[data-motion-visible] [data-project-dialog] {
+    animation: dialogSway 4.2s ease-in-out infinite !important;
+  }
+}
+
+@keyframes dialogSway {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-2px) rotate(-.32deg); }
+  70% { transform: translateY(1px) rotate(.18deg); }
 }

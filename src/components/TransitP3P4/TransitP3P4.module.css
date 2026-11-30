@@ -236,3 +236,11 @@
     #ffcc00       100%
   );
 }
+@media (max-width: 860px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .static, .transit::before { display: none; }
+  .transit *, .transit *::before, .transit *::after {
+    animation: none !important;
+    filter: none;
+    mix-blend-mode: normal;
+  }
+}
