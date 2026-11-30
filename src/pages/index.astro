@@ -31,6 +31,18 @@ import TransitP5aMemento from '../components/TransitP5aMemento/TransitP5aMemento
   <VanNav />
 </Layout>
 
+<script>
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-motion-visible', entry.isIntersecting && entry.intersectionRatio >= .2);
+      }
+    }, { threshold: .2 });
+
+    for (const card of document.querySelectorAll('[data-ambient-motion]')) observer.observe(card);
+  }
+</script>
+
 <style>
   #Home, #Skills, #Projects, #Contacts { scroll-margin-top: 48px; }
   #Projects { --projects-entry: #0d0c10; }

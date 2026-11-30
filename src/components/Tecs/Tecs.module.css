@@ -1311,3 +1311,19 @@
   .flip-face-back, .flip-card[data-flipped="true"] .face-front { display: none; }
   .flip-card[data-flipped="true"] .flip-face-back { display: flex; }
 }
+
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference), (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .flip-card[data-motion-visible] .card-sigil-icon,
+  .flip-card[data-motion-visible] .poke-sigil-icon {
+    animation: sigilFloat 4s ease-in-out infinite !important;
+  }
+
+  .flip-card[data-flipped="true"] .flip-face-back {
+    animation: revealArcana .18s ease-out !important;
+  }
+}
+
+@keyframes revealArcana {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}

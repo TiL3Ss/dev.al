@@ -419,6 +419,10 @@
   border-color: var(--nb-ribbon);
 }
 
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .navbar:not(.business) .links { display: none; }
+}
+
 @media (max-width: 640px) {
   .links { display: none; }
   .navbar { grid-template-columns: auto 1fr; }
@@ -429,19 +433,6 @@
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     column-gap: 5px;
     padding-inline: 8px;
-  }
-  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-  }
-  .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link {
-    display: grid;
-    place-items: center;
-    min-height: 20px;
-    padding: 2px 0;
-    font-size: clamp(8px, 2.35vw, 10px);
-    letter-spacing: .1px;
   }
   .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brand {
     grid-column: 2;
