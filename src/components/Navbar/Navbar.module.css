@@ -131,8 +131,9 @@
 }
 
 .navbar:not(.business)[data-era="p5"]::before {
-  background: url('/IMG/persona-stars.svg') 69% center / 57px auto no-repeat;
-  opacity: .19;
+  background: url('/IMG/projects-skyline.svg') 73% bottom / min(58%, 340px) auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 26%, #000 55%, #000 76%, transparent 99%);
+  opacity: .72;
 }
 
 .navbar:not(.business)[data-era="mementos"] {
@@ -141,43 +142,16 @@
   background: linear-gradient(180deg, #231218, #130d12);
 }
 
-.train { display: none; }
-
-.navbar[data-era="mementos"] .train {
-  position: absolute;
-  inset: auto 0 3px;
-  display: flex;
-  gap: 5px;
-  padding-inline: 5px;
-  height: 20px;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, #000 0 39%, transparent 47% 53%, #000 61%);
+.navbar:not(.business)[data-era="mementos"]::before {
+  inset: auto 0 4px;
+  height: 14px;
+  background:
+    linear-gradient(#91515d, #91515d) center 3px / 100% 1px no-repeat,
+    linear-gradient(#91515d, #91515d) center 10px / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, #4b242e 0 2px, transparent 2px 10px);
+  mask-image: linear-gradient(90deg, #000 36%, transparent 47% 53%, #000 64%);
+  opacity: .64;
 }
-
-.wagon {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-  border: 1px solid #57313a;
-  border-bottom: 3px solid #0a080b;
-  border-radius: 5px 3px 2px 1px;
-  background: linear-gradient(#2b161e, #201017);
-}
-
-.wagon::after {
-  content: '';
-  position: absolute;
-  right: 12%;
-  top: 4px;
-  width: 5px;
-  height: 5px;
-  background: #b32539;
-  box-shadow: 0 0 4px #b3253970;
-  transform: rotate(-12deg);
-}
-
-.wagon:nth-child(3n + 2)::after { transform: rotate(11deg); }
-.wagon:nth-child(3n)::after { transform: rotate(27deg); }
 
 .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .brandLogo {
   filter: none;
@@ -312,6 +286,14 @@
 
 .navbar:not(.business):is([data-era="p5"], [data-era="mementos"]) .link:is(:hover, :focus-visible, [aria-current="location"])::after {
   transform: scaleX(1) skewX(-22deg);
+}
+
+.navbar:not(.business)[data-era="p5"] .link:is(:hover, :focus-visible) {
+  background:
+    linear-gradient(90deg, var(--bar-hover) 34%, transparent),
+    url('/IMG/persona-stars.svg') right center / 40px auto no-repeat,
+    var(--bar-hover);
+  text-shadow: 0 1px 3px #130709;
 }
 
 .navbar:not(.business)[data-era="mementos"] .link::after {
