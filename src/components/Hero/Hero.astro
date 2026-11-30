@@ -194,7 +194,8 @@ const flankRight = [
   const init = () => {
     const toggle = document.getElementById('darkHourToggle');
     const label  = document.getElementById('darkHourLabel');
-    if (!toggle || !label) return;
+    if (!toggle || !label || toggle.dataset.initialized) return;
+    toggle.dataset.initialized = 'true';
 
     /* ── Agujas ── */
     const hourHand   = document.getElementById('hourHand');
@@ -244,9 +245,10 @@ const flankRight = [
        NIEBLA + NUBES CERCA DE LA LUNA
        ══════════════════════════════════════════ */
 
-    const canvas = document.getElementById('fogCanvas');
+    const canvas = document.querySelector<HTMLCanvasElement>('#fogCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
     const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
     resize();
@@ -311,8 +313,9 @@ const flankRight = [
     const moonPos = () => ({ x: innerWidth / 2, y: 32 + 55 });
 
     let prevTs = 0;
+    let frame: number | undefined;
     const draw = (ts = 0) => {
-      const dt = ts - prevTs || 16;
+      const dt = prevTs ? Math.min(ts - prevTs, 50) : 16;
       prevTs = ts;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -352,10 +355,19 @@ const flankRight = [
         drawBlob(cx, cy, c.r, c.r * 0.52, cloudRGB, a);
       });
 
-      requestAnimationFrame(draw);
+      frame = requestAnimationFrame(draw);
     };
 
-    requestAnimationFrame(draw);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && frame === undefined) {
+        prevTs = 0;
+        frame = requestAnimationFrame(draw);
+      } else if (!entry.isIntersecting && frame !== undefined) {
+        cancelAnimationFrame(frame);
+        frame = undefined;
+      }
+    });
+    observer.observe(canvas);
   };
 
   document.addEventListener('astro:page-load', init);

@@ -1212,16 +1212,13 @@
   position:       absolute;
   inset:          16px;
   z-index:        100;  /* muy por encima de cualquier pseudo del bezel */
-  opacity:        0;
-  pointer-events: none;
-  transition:     opacity .4s ease;
+  display:        none;
   border-radius:  18px 6px 6px 18px; /* igual que tv-bezel */
   overflow:       hidden;
 }
 
 .channel-overlay:global(.visible) {
-  opacity: 1;
-  pointer-events: auto;
+  display: block;
 }
 
 .channel-tag {
@@ -1291,4 +1288,26 @@
   .tv-bezel { padding: 8px; }
   .tv-legs { padding: 0 8%; }
   .tv-antenna-wrap { height: 70px; }
+}
+
+@media (max-width: 860px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .tecs-section {
+    background: linear-gradient(155deg, #f1b900, #e58a0b 48%, #b95813);
+  }
+  .arcoiris-bg, .crt-noise, .crt-flicker, .crt-hline, .card-glitch { display: none; }
+  .tecs-section *, .tecs-section *::before, .tecs-section *::after { animation: none !important; }
+  .tv-cabinet { box-shadow: 0 0 0 3px #2a2800, 0 8px 18px #23150070; }
+  .tv-bezel::before, .tv-bezel::after { display: none; }
+  .card-sigil-icon, .poke-sigil-icon { filter: none; }
+
+  /* Dibujar una sola cara evita las capas 3D anidadas en Safari móvil. */
+  .flip-card { perspective: none; }
+  .flip-card-inner { transform-style: flat; transition: none; }
+  .flip-card .flip-face,
+  .flip-card[data-flipped="true"] .flip-card-inner {
+    transform: none;
+    backface-visibility: visible;
+  }
+  .flip-face-back, .flip-card[data-flipped="true"] .face-front { display: none; }
+  .flip-card[data-flipped="true"] .flip-face-back { display: flex; }
 }

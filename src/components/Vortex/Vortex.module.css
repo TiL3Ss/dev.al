@@ -30,7 +30,6 @@
   border: 14px solid rgba(255, 255, 255, 0.9);
   animation: ripple 8s linear infinite;
   animation-delay: calc(var(--i) * -0.34s);
-  will-change: transform, opacity;
 }
 
 @keyframes ripple {
@@ -82,4 +81,9 @@
   );
   pointer-events: none;
   z-index: 20;
+}
+
+@media (max-width: 860px), (hover: none) and (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .ring { display: none; }
+  .scene { background: repeating-radial-gradient(circle, #181818 0 16px, #454545 17px 19px, #181818 21px 28px); }
 }

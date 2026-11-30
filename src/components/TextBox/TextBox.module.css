@@ -15,7 +15,7 @@
   --b:    #000000;
   --w:    #ffffff;
   --y:    #fff600;
-  --font: 'Arial Black', Impact, sans-serif;
+  --font: var(--project-display, Arial, sans-serif);
 
   position:    relative;
   width:       100%;
