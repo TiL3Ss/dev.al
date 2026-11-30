@@ -1,20 +1,34 @@
 ---
 import styles from './Business.module.css';
 
-const name = 'Alvaro';
-const role = 'Backend Developer';
-const intro =
-  'Desarrollador con foco en backend, cómodo trabajando full-stack en proyectos personales. ' +
-  'Trabajo con Python, TypeScript y frameworks de frontend como Astro y Next.js.';
+const areas = [
+  { id: 'Projects', title: 'Proyectos', className: styles.plotProjects },
+  { id: 'Skills', title: 'Habilidades', className: styles.plotSkills },
+  { id: 'Contacts', title: 'Contacto', className: styles.plotContact },
+];
 ---
 
-<section id="Home" class={styles.hero}>
-  <div class={styles.heroInner}>
-    <p class={styles.heroRole}>{role}</p>
-    <h1 class={styles.heroName}>{name}</h1>
-    <p class={styles.heroIntro}>{intro}</p>
-
-    <a href="#Projects" class={styles.heroCta}>Ver proyectos →</a>
+<section id="Home" class={styles.hero} tabindex="-1">
+  <div class={styles.landscape} aria-hidden="true"></div>
+  <div class={styles.heroIntroRow}>
+    <div>
+      <p class={styles.heroRole}>Backend Developer</p>
+      <h1 class={styles.heroName}>Alvaro</h1>
+      <p class={styles.heroIntro}>Desarrollo aplicaciones web con Python y TypeScript.</p>
+    </div>
+    <a class={styles.sun} href="#Home" aria-label="Volver a Inicio">Inicio</a>
   </div>
-  <img class={styles.heroArt} src="/IMG/negocios-fuji.svg" alt="" width="720" height="560" />
+
+  <nav class={styles.tray} aria-label="Recintos del jardín">
+    {areas.map(({ id, title, className }) => (
+      <a href={'#' + id} class:list={[styles.plot, className]}>
+        <div class={styles.plotInner}>
+          {id === 'Skills' && <img src="/IMG/negocios-bonsai.svg" alt="" width="75" height="72" />}
+          {id === 'Projects' && <span class={styles.stones} aria-hidden="true"><i></i><i></i><i></i></span>}
+          {id === 'Contacts' && <span class={styles.stoneLamp} aria-hidden="true"></span>}
+          <span class={styles.plotLabel}>{title} <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    ))}
+  </nav>
 </section>

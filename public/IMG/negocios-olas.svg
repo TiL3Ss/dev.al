@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" fill="none">
+<defs>
+  <pattern id="crests" width="370" height="140" patternUnits="userSpaceOnUse">
+    <path d="M-50 96C24 94 47 28 100 30c30 1 44 29 24 45-14 12-35 3-29-10 3-7 13-8 16-2M122 89c68-44 105-33 167 10 45 32 83 29 126-9M-50 113C23 112 64 53 94 52M130 111c62-43 98-25 151 10 43 28 96 25 136-10M-50 130c79-5 110-46 148-62M141 130c49-30 87-25 131 5" stroke="#537779" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M163 63c20-29 48-38 65-24 12 11 2 25-9 20m-29-8c17-10 23-8 28-4M275 70c16-20 35-25 51-16 8 5 8 16-1 20" stroke="#9aaea2" stroke-width="2.5" stroke-linecap="round"/>
+  </pattern>
+  <linearGradient id="shore" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#efe9dc" stop-opacity="0"/><stop offset="1" stop-color="#efe9dc"/></linearGradient>
+</defs>
+<path fill="#d5cabb" d="M-40 216 270 110 372 27l34 21 40-23 117 87 179 109Z"/>
+<path fill="#a39d95" d="m63 220 242-109 67-84 34 21 40-23 117 87 172 108Z"/>
+<path fill="#f7f3e9" d="m305 111 67-84 34 21 40-23 93 70-32-6-24 13-39-22-29 21-18-14-26 10-15-17Z"/>
+<path fill="#d7e0d4" d="M0 186c170 17 208 3 353-18 210-30 287 52 462 26 247-36 358-39 625-15v241H0Z"/>
+<path fill="url(#crests)" d="M0 186c170 17 208 3 353-18 210-30 287 52 462 26 247-36 358-39 625-15v241H0Z"/>
+<path fill="url(#shore)" d="M0 240h1440v180H0z"/>
+</svg>

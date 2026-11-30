@@ -11,79 +11,48 @@ import BusinessContact from '../components/Business/BusinessContact.astro';
 <Layout title="Alvaro — Backend Developer">
   <div class={styles.portfolio} data-garden>
     <Navbar variant="business" />
-    <main class={styles.garden} tabindex="0" aria-label="Recorrido horizontal por el portafolio">
+    <main>
       <BusinessHero />
-      <BusinessSkills />
-      <BusinessProjects />
-      <BusinessContact />
+      <div class={styles.details} data-garden-details>
+        <BusinessProjects />
+        <BusinessSkills />
+        <BusinessContact />
+      </div>
     </main>
-    <nav class={styles.gardenControls} aria-label="Recorrer el jardín">
-      <button type="button" data-garden-step="-1" aria-label="Sección anterior" disabled>←</button>
-      <span class={styles.gardenProgress} aria-live="polite" data-garden-progress>Inicio · 1 / 4</span>
-      <button type="button" data-garden-step="1" aria-label="Sección siguiente">→</button>
-    </nav>
   </div>
 </Layout>
 
 <script>
   const garden = document.querySelector<HTMLElement>('[data-garden]');
-  const track = garden?.querySelector('main');
+  if (garden) {
+    const home = garden.querySelector<HTMLElement>('#Home');
+    const panels = [...garden.querySelectorAll<HTMLElement>('[data-garden-details] > section')];
+    const links = [...garden.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
 
-  if (garden && track) {
-    const sections = [...track.querySelectorAll<HTMLElement>(':scope > section')];
-    const buttons = [...garden.querySelectorAll<HTMLButtonElement>('[data-garden-step]')];
-    const navigation = [...garden.querySelectorAll<HTMLAnchorElement>('[data-navbar] a[href^="#"]')];
-    const progress = garden.querySelector('[data-garden-progress]');
-    const labels = ['Inicio', 'Habilidades', 'Proyectos', 'Contacto'];
-    let current = -1;
-    let frame = 0;
+    function select(scroll: boolean) {
+      const requested = location.hash.slice(1);
+      const panel = panels.find((section) => section.id === requested);
+      const target = panel ?? home;
 
-    function update() {
-      if (!track) return;
-      frame = 0;
-      const next = Math.max(0, Math.min(sections.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
-      if (next === current) return;
-      current = next;
-
-      for (const [index, section] of sections.entries()) {
-        section.toggleAttribute('data-garden-current', index === current);
-      }
-      for (const link of navigation) {
-        if (link.hash === '#' + sections[current].id) link.setAttribute('aria-current', 'location');
+      for (const section of panels) section.hidden = section !== panel;
+      for (const link of links) {
+        if (link.hash === '#' + target?.id) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
       }
-      for (const button of buttons) {
-        const target = current + Number(button.dataset.gardenStep);
-        button.disabled = target < 0 || target >= sections.length;
-      }
-      if (progress) progress.textContent = labels[current] + ' · ' + (current + 1) + ' / ' + sections.length;
-    }
 
-    function go(step: number) {
-      const target = sections[current + step];
-      if (!target) return;
-      if (location.hash === '#' + target.id) {
-        target.scrollIntoView({ block: 'nearest', inline: 'start' });
-      } else {
-        location.hash = target.id;
+      if ((scroll || requested) && target) {
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
       }
     }
 
-    track.addEventListener('scroll', () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    }, { passive: true });
-
-    for (const button of buttons) {
-      button.addEventListener('click', () => go(Number(button.dataset.gardenStep)));
-    }
-
-    track.addEventListener('keydown', (event) => {
-      if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    window.addEventListener('hashchange', () => select(true));
+    garden.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link || link.hash !== location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      go(event.key === 'ArrowRight' ? 1 : -1);
+      select(true);
     });
-
-    window.addEventListener('resize', update);
-    update();
+    select(false);
   }
 </script>
