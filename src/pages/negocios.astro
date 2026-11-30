@@ -9,13 +9,81 @@ import BusinessContact from '../components/Business/BusinessContact.astro';
 ---
 
 <Layout title="Alvaro — Backend Developer">
-  <div class={styles.portfolio}>
+  <div class={styles.portfolio} data-garden>
     <Navbar variant="business" />
-    <main>
+    <main class={styles.garden} tabindex="0" aria-label="Recorrido horizontal por el portafolio">
       <BusinessHero />
       <BusinessSkills />
       <BusinessProjects />
       <BusinessContact />
     </main>
+    <nav class={styles.gardenControls} aria-label="Recorrer el jardín">
+      <button type="button" data-garden-step="-1" aria-label="Sección anterior" disabled>←</button>
+      <span class={styles.gardenProgress} aria-live="polite" data-garden-progress>Inicio · 1 / 4</span>
+      <button type="button" data-garden-step="1" aria-label="Sección siguiente">→</button>
+    </nav>
   </div>
 </Layout>
+
+<script>
+  const garden = document.querySelector<HTMLElement>('[data-garden]');
+  const track = garden?.querySelector('main');
+
+  if (garden && track) {
+    const sections = [...track.querySelectorAll<HTMLElement>(':scope > section')];
+    const buttons = [...garden.querySelectorAll<HTMLButtonElement>('[data-garden-step]')];
+    const navigation = [...garden.querySelectorAll<HTMLAnchorElement>('[data-navbar] a[href^="#"]')];
+    const progress = garden.querySelector('[data-garden-progress]');
+    const labels = ['Inicio', 'Habilidades', 'Proyectos', 'Contacto'];
+    let current = -1;
+    let frame = 0;
+
+    function update() {
+      if (!track) return;
+      frame = 0;
+      const next = Math.max(0, Math.min(sections.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+      if (next === current) return;
+      current = next;
+
+      for (const [index, section] of sections.entries()) {
+        section.toggleAttribute('data-garden-current', index === current);
+      }
+      for (const link of navigation) {
+        if (link.hash === '#' + sections[current].id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+      for (const button of buttons) {
+        const target = current + Number(button.dataset.gardenStep);
+        button.disabled = target < 0 || target >= sections.length;
+      }
+      if (progress) progress.textContent = labels[current] + ' · ' + (current + 1) + ' / ' + sections.length;
+    }
+
+    function go(step: number) {
+      const target = sections[current + step];
+      if (!target) return;
+      if (location.hash === '#' + target.id) {
+        target.scrollIntoView({ block: 'nearest', inline: 'start' });
+      } else {
+        location.hash = target.id;
+      }
+    }
+
+    track.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    }, { passive: true });
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => go(Number(button.dataset.gardenStep)));
+    }
+
+    track.addEventListener('keydown', (event) => {
+      if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      go(event.key === 'ArrowRight' ? 1 : -1);
+    });
+
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

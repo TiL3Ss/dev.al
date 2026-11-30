@@ -405,7 +405,8 @@
   opacity:        0.85;
 }
 .navbar.business .link::after { background: var(--nb-ribbon); }
-.navbar.business .link:hover { color: var(--nb-ribbon); opacity: 1; }
+.navbar.business .link:is(:hover, [aria-current="location"]) { color: var(--nb-ribbon); opacity: 1; }
+.navbar.business .link[aria-current="location"]::after { transform: scaleX(1); }
 
 .navbar.business .toggle {
   background:     var(--nb-ink);

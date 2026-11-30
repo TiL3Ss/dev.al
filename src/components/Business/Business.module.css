@@ -13,10 +13,6 @@
   font-family: system-ui, sans-serif;
 }
 
-.portfolio section {
-  scroll-margin-top: 64px;
-}
-
 .hero, .skills, .projects, .contact {
   padding-inline: max(22px, calc((100% - 1120px) / 2));
 }
@@ -165,13 +161,131 @@
 .letterSubmit:disabled { opacity: .65; cursor: default; }
 
 @media (max-width: 640px) {
-  .portfolio section { scroll-margin-top: 92px; }
   .hero, .skillsGrid, .projectsList, .letterWrap { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-block: 38px 52px; }
   .heroIntro { margin-block: 14px 18px; }
   .bonsai { width: min(100%, 260px); justify-self: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heroCta, .letterSubmit, .projectCard { transition: none; }
+}
+
+/* Cada escena ocupa una pantalla. Las listas largas se recorren dentro de ella. */
+.portfolio {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.garden {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  background: #efe6d7;
+}
+
+.garden::-webkit-scrollbar { display: none; }
+
+.garden > section {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  scroll-snap-align: start;
+  scroll-margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #ae9c84 transparent;
+  padding-block: clamp(32px, 6vw, 80px);
+}
+
+.garden:focus-visible, .gardenControls button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: -3px;
+}
+
+.hero {
+  align-content: safe center;
+  background: repeating-radial-gradient(ellipse at -18% 105%, transparent 0 15px, #9b806828 16px 17px, transparent 18px 27px);
+}
+
+.projects {
+  background:
+    repeating-radial-gradient(ellipse at 114% 110%, transparent 0 17px, #a5927426 18px 19px, transparent 20px 29px),
+    #f4ebde;
+}
+
+.contact {
+  background:
+    repeating-radial-gradient(ellipse at 90% 120%, transparent 0 14px, #a5927428 15px 16px, transparent 17px 23px),
+    #eadecd;
+}
+
+.gardenControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 32px);
+  min-height: 53px;
+  padding: 3px 16px max(3px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.gardenControls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--red);
+  font: 600 20px/1 system-ui, sans-serif;
+  background: transparent;
+  cursor: pointer;
+  transition: background .18s, border-color .18s;
+}
+
+.gardenControls button:hover:not(:disabled) {
+  border-color: var(--line);
+  background: var(--sand);
+}
+
+.gardenControls button:disabled { opacity: .32; cursor: default; }
+
+.gardenProgress {
+  min-width: 120px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero[data-garden-current] .heroArt,
+.contact[data-garden-current] .bonsai {
+  animation: garden-settle .65s cubic-bezier(.2,.65,.3,1) both;
+}
+
+@keyframes garden-settle {
+  from { opacity: .7; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 640px) {
+  .garden > section { padding-block: 24px 38px; }
+  .hero { align-content: start; }
+  .gardenControls { gap: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden { scroll-behavior: auto; }
+  .hero[data-garden-current] .heroArt,
+  .contact[data-garden-current] .bonsai { animation: none; }
+  .gardenControls button { transition: none; }
 }
